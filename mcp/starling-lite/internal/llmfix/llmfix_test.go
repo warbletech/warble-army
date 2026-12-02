@@ -106,7 +106,9 @@ func TestDisabledAndMissingKeysFailClosed(t *testing.T) {
 		{"LLM_PROVIDER": "vertex", "VERTEX_ACCESS_TOKEN": "t"},
 		{"LLM_PROVIDER": "avirka", "AVIRKA_BASE_URL": "https://x", "LLM_MODEL": "m"},
 		{"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "k", "LLM_MODEL": "m"},
-		{"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "k", "AVIRKA_BASE_URL": "https://x"},
+		{"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "k", "AVIRKA_BASE_URL": "x"},
+		{"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "k", "AVIRKA_BASE_URL": "ftp://x"},
+		{"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "k", "AVIRKA_BASE_URL": "https://u:p@x"},
 		{"LLM_PROVIDER": "bogus"},
 		{},
 	} {
@@ -119,6 +121,7 @@ func TestDisabledAndMissingKeysFailClosed(t *testing.T) {
 		{"LLM_PROVIDER": "vertex", "VERTEX_ACCESS_TOKEN": "t", "VERTEX_PROJECT": "p"},
 		{"LLM_PROVIDER": "ollama"},
 		{"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "k", "AVIRKA_BASE_URL": "https://x", "LLM_MODEL": "m"},
+		{"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "k", "AVIRKA_BASE_URL": "https://x"},
 	} {
 		if p, err := FromEnv(env(c)); err != nil || p == nil {
 			t.Fatalf("%v: %v", c, err)
@@ -300,5 +303,69 @@ func TestOpenAICompatClientLocal(t *testing.T) {
 	defer cancel()
 	if _, err := p.Complete(ctx, "s", "u"); err == nil {
 		t.Fatal("want timeout")
+	}
+}
+
+// Local httptest server only: LLM_PROVIDER=avirka speaks OpenAI-compatible
+// chat completions to AVIRKA_BASE_URL. No real Avirka endpoint is called.
+func TestAvirkaProviderLocal(t *testing.T) {
+	var gotAuth, gotPath, gotModel string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotAuth, gotPath = r.Header.Get("Authorization"), r.URL.Path
+		var body struct {
+			Model string `json:"model"`
+		}
+		_ = json.NewDecoder(r.Body).Decode(&body)
+		gotModel = body.Model
+		_ = json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"content": answer(goodPatch)}}}})
+	}))
+	defer srv.Close()
+
+	cases := []struct {
+		name, base, model, avirkaModel, wantModel string
+	}{
+		{"default model", srv.URL + "/v1", "", "", AvirkaDefaultModel},
+		{"AVIRKA_MODEL", srv.URL + "/v1/", "", "avirka-en:1.0", "avirka-en:1.0"},
+		{"LLM_MODEL wins", srv.URL + "/v1/chat/completions", "custom", "avirka-en:1.0", "custom"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			p, err := FromEnv(func(k string) string {
+				return map[string]string{
+					"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "test-key", "AVIRKA_BASE_URL": c.base,
+					"LLM_MODEL": c.model, "AVIRKA_MODEL": c.avirkaModel,
+				}[k]
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if p.Name() != "avirka:"+c.wantModel {
+				t.Fatalf("name %q", p.Name())
+			}
+			out, err := Propose(context.Background(), req(), Options{Provider: p, Scan: fakeScan})
+			if err != nil || out.Generator != "llm" {
+				t.Fatalf("err=%v out=%+v", err, out)
+			}
+			if gotAuth != "Bearer test-key" || gotPath != "/v1/chat/completions" || gotModel != c.wantModel {
+				t.Fatalf("auth=%q path=%q model=%q", gotAuth, gotPath, gotModel)
+			}
+		})
+	}
+}
+
+func TestAvirkaErrorDoesNotLeakKey(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Error(w, "model not loaded", http.StatusServiceUnavailable)
+	}))
+	defer srv.Close()
+	p, err := FromEnv(func(k string) string {
+		return map[string]string{"LLM_PROVIDER": "avirka", "AVIRKA_API_KEY": "secret-key-123", "AVIRKA_BASE_URL": srv.URL}[k]
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = p.Complete(context.Background(), "s", "u")
+	if err == nil || strings.Contains(err.Error(), "secret-key-123") || !strings.Contains(err.Error(), "503") {
+		t.Fatalf("err=%v", err)
 	}
 }
