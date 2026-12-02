@@ -161,6 +161,8 @@ go run ./cmd/cli/main.go scan ../../shrikeops-demo/k8s/bad/root-container.yaml
 
 ## Leverage roadmap (OSS)
 
+The public 6–12 month roadmap (draft, pending review) is in [ROADMAP.md](ROADMAP.md).
+
 | Phase | What | Status |
 |-------|------|--------|
 | **0** | Umbrella + submodules + hooks + master docs | **done** |
@@ -232,6 +234,7 @@ make registry && make starling-lite && make test-mcp
 | [`docs/cncf/`](docs/cncf/) | **CNCF Sandbox application draft + CoC/SECURITY** |
 | [`docs/cncf/SANDBOX_CHECKLIST.md`](docs/cncf/SANDBOX_CHECKLIST.md) | **CNCF Sandbox readiness checklist** · [CNCF landscape](https://landscape.cncf.io/) |
 | [`docs/CI.md`](docs/CI.md) · [`docs/RELEASING.md`](docs/RELEASING.md) · [`docs/LABELS.md`](docs/LABELS.md) | CI/forks, release process, label taxonomy · [`CHANGELOG.md`](CHANGELOG.md) |
+| [`ROADMAP.md`](ROADMAP.md) | Public 6–12 month roadmap (draft, pending review) |
 | [`docs/STARLING_EX_CE.md`](docs/STARLING_EX_CE.md) | Starling EX Community + CNCF donation plan |
 | [`docs/HERON_OPS_RENAME.md`](docs/HERON_OPS_RENAME.md) | SteadyHelm → Heron Ops checklist |
 | [`docs/architecture.md`](docs/architecture.md) | Technical stack, OSS vs SaaS |
