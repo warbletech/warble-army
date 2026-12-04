@@ -8,7 +8,7 @@
 
 **Open flock of Kubernetes agents + MCP** — scan, observe, propose, remediate.
 
-> Birds of a feather: **[ShrikeOps](brand/shrike-ops/)** hunts bad config, **[Heron Ops](brand/heron-ops/)** (formerly SteadyHelm) gives agents live cluster context via MCP, **Starling EX Community** coordinates the flock (**CNCF donation planned**). Community home: **[warbleoss.org](https://warbleoss.org)**. Platform LF wing: **Frakma-X**.
+> Birds of a feather: **[Thornward](brand/thornward/)** (formerly ShrikeOps) hunts bad config, **[Fenward](brand/fenward/)** (formerly Heron Ops / SteadyHelm) gives agents live cluster context via MCP, **Starling EX Community** coordinates the flock (**CNCF donation planned**). Community home: **[warbleoss.org](https://warbleoss.org)**. Platform LF wing: **Frakma-X**.
 This repository is the **umbrella** that wires the flock together with submodules, a stable MCP tool layout, and maintenance hooks. Child product code lives in its own repos under [github.com/warbletech](https://github.com/warbletech).
 
 ```text
@@ -36,9 +36,9 @@ Brand map: [`docs/BRAND.md`](docs/BRAND.md) · CE plan: [`docs/STARLING_EX_CE.md
 
 | Path | Remote | Product | Role |
 |------|--------|---------|------|
-| [`shrikeops/`](shrikeops/) | [warbletech/shrikeops](https://github.com/warbletech/shrikeops) | **ShrikeOps** | Manifest / Helm security scanner |
-| [`shrikeops-demo/`](shrikeops-demo/) | [warbletech/shrikeops-demo](https://github.com/warbletech/shrikeops-demo) | ShrikeOps | Golden/bad YAML + CI demo |
-| [`heron-ops/`](heron-ops/) | [warbletech/heron-ops](https://github.com/warbletech/heron-ops) | **Heron Ops** | Live Kubernetes MCP (stdio + HTTP; was SteadyHelm) |
+| [`shrikeops/`](shrikeops/) | [warbletech/thornward](https://github.com/warbletech/thornward) | **Thornward** (formerly ShrikeOps) | Manifest / Helm security scanner |
+| [`shrikeops-demo/`](shrikeops-demo/) | [warbletech/thornward-demo](https://github.com/warbletech/thornward-demo) | Thornward | Golden/bad YAML + CI demo |
+| [`heron-ops/`](heron-ops/) | [warbletech/fenward](https://github.com/warbletech/fenward) | **Fenward** (formerly Heron Ops) | Live Kubernetes MCP (stdio + HTTP; was SteadyHelm) |
 | [`starling/`](starling/) | [warbletech/starling](https://github.com/warbletech/starling) | Starling | CLI **release channel** (binaries; full product source private) |
 
 Umbrella-owned (not submodules):
@@ -47,7 +47,7 @@ Umbrella-owned (not submodules):
 |------|---------|
 | [`mcp/`](mcp/) | Stable MCP tool schemas + Starling Lite facade |
 | [`deploy/agentgateway/`](deploy/agentgateway/) | Agent Gateway + public `/lite` Ingress |
-| [`brand/`](brand/) | Heron Ops + ShrikeOps logos |
+| [`brand/`](brand/) | Fenward + Thornward logos (legacy Heron Ops / ShrikeOps logos kept) |
 | [`docs/`](docs/) | Architecture, brand, CE plan, safety |
 | [`scripts/`](scripts/) | Submodule sync, hook install, checks |
 | [`.githooks/`](.githooks/) | Pre-commit / commit-msg / pre-push |
@@ -90,11 +90,11 @@ make starling-lite
   --registry=mcp/tools/registry.json
 ```
 
-Or SteadyHelm alone (cluster tools only):
+Or Fenward alone (cluster tools only; formerly Heron Ops / SteadyHelm):
 
 ```bash
-make heron-ops
-./bin/heron-ops --mode=readonly --transport=stdio
+make fenward
+./bin/fenward --mode=readonly --transport=stdio
 ```
 
 Cursor / Claude Desktop (full flock tools):
@@ -236,6 +236,7 @@ make registry && make starling-lite && make test-mcp
 | [`docs/CI.md`](docs/CI.md) · [`docs/RELEASING.md`](docs/RELEASING.md) · [`docs/LABELS.md`](docs/LABELS.md) | CI/forks, release process, label taxonomy · [`CHANGELOG.md`](CHANGELOG.md) |
 | [`docs/STARLING_EX_CE.md`](docs/STARLING_EX_CE.md) | Starling EX Community + CNCF donation plan |
 | [`docs/HERON_OPS_RENAME.md`](docs/HERON_OPS_RENAME.md) | SteadyHelm → Heron Ops checklist |
+| [`docs/FENWARD_THORNWARD_RENAME.md`](docs/FENWARD_THORNWARD_RENAME.md) | Heron Ops → Fenward, ShrikeOps → Thornward |
 | [`docs/architecture.md`](docs/architecture.md) | Technical stack, OSS vs SaaS |
 | [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | Submodules, remotes, hooks, release pins |
 | [`docs/safety.md`](docs/safety.md) | RBAC, write gates, audit |
