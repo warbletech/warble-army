@@ -210,6 +210,24 @@ Authoritative registry: [`mcp/tools/registry.json`](mcp/tools/registry.json).
 
 Safety defaults: readonly mode, namespace allowlists, dry-run first. See [`docs/safety.md`](docs/safety.md).
 
+### Avirka / LLM provider
+
+`propose_remediation_llm` can ask an LLM for a patch when the built-in rules have no fix. Pick the provider
+with `LLM_PROVIDER=vertex|openai|ollama|avirka` (unset = disabled). Every provider's output goes through the
+same guardrails (strict parsing, denylist, re-scan, dry-run) and is never applied automatically.
+
+**Avirka** is Warble's small Kubernetes/SRE model family (Gemma-4 E4B base + LoRA specialists). Its weights are
+**not published on Hugging Face yet**; the HF link will be added here once it exists. To use an Avirka
+endpoint you host yourself (OpenAI-compatible, for example vLLM):
+
+```bash
+LLM_PROVIDER=avirka AVIRKA_BASE_URL=https://<your-endpoint>/v1 AVIRKA_API_KEY=<from your secret store> \
+  ./bin/starling-lite --mode=readonly --transport=stdio --registry=mcp/tools/registry.json
+```
+
+Env reference: [`mcp/starling-lite/README.md`](mcp/starling-lite/README.md). HF publishing drafts and status
+(issue #19): [`docs/huggingface/`](docs/huggingface/README.md).
+
 ---
 
 ## CI
@@ -240,6 +258,7 @@ make registry && make starling-lite && make test-mcp
 | [`docs/architecture.md`](docs/architecture.md) | Technical stack, OSS vs SaaS |
 | [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | Submodules, remotes, hooks, release pins |
 | [`docs/safety.md`](docs/safety.md) | RBAC, write gates, audit |
+| [`docs/huggingface/`](docs/huggingface/README.md) | Avirka on Hugging Face: draft model card, contributing guide, licence questions, status (not published yet) |
 | [`docs/sandbox.md`](docs/sandbox.md) | Per-project sandbox namespace (`charts/project-sandbox`, `sandbox_project` tool) |
 | [`docs/gke-pdb-unpermissive-2026-07.md`](docs/gke-pdb-unpermissive-2026-07.md) | GKE Active Assist PDB fix on `warble-cluster` |
 | [`mcp/README.md`](mcp/README.md) | Tool layout + client setup |

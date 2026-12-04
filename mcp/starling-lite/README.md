@@ -52,12 +52,13 @@ and `server_dry_run`. Output is the same `Proposal`, plus `generator`, `provider
 | Env | Meaning |
 |-----|---------|
 | `LLM_PROVIDER` | `vertex` \| `openai` \| `ollama` \| `avirka`; unset = LLM fallback disabled (fail closed) |
-| `LLM_MODEL` | model id (defaults: openai `gpt-4o-mini`, vertex `gemini-2.5-flash`, ollama `llama3.1`; avirka: required) |
+| `LLM_MODEL` | model id (defaults: openai `gpt-4o-mini`, vertex `gemini-2.5-flash`, ollama `llama3.1`, avirka `avirka-en:latest`) |
 | `LLM_TIMEOUT_SECONDS` | per-call timeout, default 30, max 120 |
 | `OPENAI_API_KEY`, `OPENAI_BASE_URL` | openai (key required) |
 | `VERTEX_ACCESS_TOKEN`, `VERTEX_PROJECT`, `VERTEX_LOCATION` | vertex (token + project required; e.g. `gcloud auth print-access-token`) |
 | `OLLAMA_HOST` | ollama, default `http://127.0.0.1:11434` (no key) |
-| `AVIRKA_API_KEY`, `AVIRKA_BASE_URL` | avirka, OpenAI-compatible chat-completions endpoint (both required) |
+| `AVIRKA_API_KEY`, `AVIRKA_BASE_URL` | avirka: self-hosted OpenAI-compatible chat-completions endpoint, e.g. vLLM (both required). `AVIRKA_BASE_URL` must be an absolute `http(s)://host/v1` URL without embedded credentials; a pasted `/chat/completions` suffix is trimmed |
+| `AVIRKA_MODEL` | avirka served-model name when `LLM_MODEL` is unset, default `avirka-en:latest` (a serving alias, not a Hugging Face repo id; Avirka weights are not on HF yet, see [`docs/huggingface/`](../../docs/huggingface/README.md)) |
 
 Keys are read from the environment only and never logged. Tests use an in-process fake provider; no test
 calls a real LLM. Golden tests over `shrikeops-demo/k8s/bad/*` live in `internal/llmfix/testdata/golden`

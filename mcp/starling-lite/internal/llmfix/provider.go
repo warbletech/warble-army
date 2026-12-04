@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
@@ -85,8 +86,14 @@ func FromEnv(getenv func(string) string) (Provider, error) {
 		if err != nil {
 			return nil, err
 		}
+		if base, err = checkBaseURL("AVIRKA_BASE_URL", base); err != nil {
+			return nil, err
+		}
 		if model == "" {
-			return nil, fmt.Errorf("LLM_PROVIDER=avirka requires env LLM_MODEL")
+			model = strings.TrimSpace(getenv("AVIRKA_MODEL"))
+		}
+		if model == "" {
+			model = AvirkaDefaultModel
 		}
 		return &openAICompat{name: "avirka", baseURL: base, apiKey: key, model: model, client: client}, nil
 	case "vertex":
@@ -120,6 +127,29 @@ func FromEnv(getenv func(string) string) (Provider, error) {
 		return &ollama{host: strings.TrimRight(host, "/"), model: model, client: client}, nil
 	}
 	return nil, fmt.Errorf("unknown LLM_PROVIDER %q (want vertex|openai|ollama|avirka)", name)
+}
+
+// AvirkaDefaultModel is the served-model name used by the Avirka self-host
+// path (an OpenAI-compatible server such as vLLM serving the Avirka-EN
+// checkpoint). It is a serving alias, not a Hugging Face repo id: Avirka
+// weights are not published on Hugging Face yet. Override with LLM_MODEL or
+// AVIRKA_MODEL to match the --served-model-name of your endpoint.
+const AvirkaDefaultModel = "avirka-en:latest"
+
+// checkBaseURL fails closed unless v is an absolute http(s) URL with a host.
+// It trims a trailing slash and a pasted "/chat/completions" suffix so the
+// client always posts to <base>/chat/completions exactly once.
+func checkBaseURL(env, v string) (string, error) {
+	u, err := url.Parse(v)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		return "", fmt.Errorf("%s must be an absolute http(s) URL such as https://host/v1", env)
+	}
+	if u.User != nil {
+		return "", fmt.Errorf("%s must not embed credentials; use the API key env instead", env)
+	}
+	v = strings.TrimRight(v, "/")
+	v = strings.TrimSuffix(v, "/chat/completions")
+	return v, nil
 }
 
 func postJSON(ctx context.Context, c *http.Client, url string, headers map[string]string, in, out any) error {
