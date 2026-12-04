@@ -257,6 +257,20 @@ make registry && make starling-lite && make test-mcp
 - Discord · Office Hours — see [warbletech/community](https://github.com/warbletech/community)
 - Product site: [warblecloud.com](https://warblecloud.com)
 
+## Funding
+
+**No funding campaign is live yet.** There is no GitHub Sponsors page, Open
+Collective page or LFX Crowdfunding project for this project today.
+
+The plan is to use [LFX Crowdfunding](https://crowdfunding.linuxfoundation.org/)
+(no platform fee; the Linux Foundation holds and disburses funds) once the
+project has a public maintainer group and a written spending policy. Funds
+would not be for commercial Warble products. Until then, the most useful help is
+code, reviews, docs, adopters and maintainers: see
+[docs/cncf/CONTRIBUTING.md](docs/cncf/CONTRIBUTING.md) and
+[ROADMAP.md](ROADMAP.md). [.github/FUNDING.yml](.github/FUNDING.yml) is a
+commented placeholder, so no Sponsor button appears until a real page exists.
+
 ---
 
 ## License
