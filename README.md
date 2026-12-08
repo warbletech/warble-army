@@ -300,4 +300,4 @@ commented placeholder, so no Sponsor button appears until a real page exists.
 - **Umbrella docs & schemas** in this repo: Apache-2.0 (unless noted).
 - **Submodules:** each carries its own LICENSE (Apache-2.0 for ShrikeOps / SteadyHelm / Starling release).
 
-© Warble Cloud / ChirpStack LLP.
+© WarbleCloud, LLC.

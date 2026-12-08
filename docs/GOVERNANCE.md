@@ -4,7 +4,7 @@ How Warble’s commercial products, open-source flock, and foundation wings rela
 **Status notes are intentional:** CNCF donation and LF programs are **plans**, not completed handoffs.
 
 ```text
-                        ChirpStack LLP / Warble Cloud
+                        WarbleCloud, LLC
                                     │
           ┌─────────────────────────┼─────────────────────────┐
           │                         │                         │
@@ -23,7 +23,7 @@ How Warble’s commercial products, open-source flock, and foundation wings rela
 
 | Name | Role | Host today | Long-term intent |
 |------|------|------------|------------------|
-| **Warble Cloud** / ChirpStack LLP | Commercial product, trademarks, enterprise | warblecloud.com | Stays commercial |
+| **WarbleCloud, LLC** | Commercial product, trademarks, enterprise | warblecloud.com | Stays commercial |
 | **Warble Flock** (formerly Warble Army) / warbleoss.org | Umbrella for OSS birds (docs, charts, brand) | GitHub `warbletech/*` | Neutral OSS home |
 | **Starling EX Community** | Self-host agent ops CE (MCP flock) | warble-army + public repos | **Plan: donate to CNCF** |
 | **Starling EX** (product) | Full commercial / SaaS agent platform | private core + release channel | Warble Cloud |
@@ -65,7 +65,7 @@ How Warble’s commercial products, open-source flock, and foundation wings rela
 
 **Portfolio open order + LFX crowdfunding path:** monorepo `OSS_PORTFOLIO_ALIGNMENT.md` (warble-opensource workspace).
 
-Until donation completes, **Warble / ChirpStack** remains copyright holder and steward; language on sites must say **“planning CNCF donation”**, not “CNCF project”.
+Until donation completes, **WarbleCloud, LLC** remains copyright holder and steward; language on sites must say **“planning foundation donation”**, not “CNCF project”.
 
 ## Frakma-X → Linux Foundation wing
 

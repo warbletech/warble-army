@@ -58,4 +58,4 @@ Repos must be **public** before filing or claiming open source. Wave order: see 
 |------|------|---------|
 | Application lead | *TBD* | contact@warblecloud.com |
 | Technical lead | *TBD* | |
-| Legal / CA signatory | *TBD* | ChirpStack LLP |
+| Legal / CA signatory | Avinash Patil | WarbleCloud, LLC (avinash@warblecloud.com) |
