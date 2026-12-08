@@ -138,7 +138,21 @@ func (s *Server) ServeHTTP(addr string) error {
 		}
 		handleHealth(w, r)
 	})
-	return http.ListenAndServe(addr, mux)
+	return http.ListenAndServe(addr, withSecurityHeaders(mux))
+}
+
+// withSecurityHeaders sets transport-security headers on every HTTP response,
+// including errors and 404s. The public demo (mcp.warbleoss.org) is HTTPS-only
+// behind Railway's TLS edge; browsers ignore HSTS on plain-HTTP local runs.
+// includeSubDomains is deliberately left out: other warbleoss.org hosts are
+// served elsewhere and must opt in on their own.
+func withSecurityHeaders(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		h := w.Header()
+		h.Set("Strict-Transport-Security", "max-age=31536000")
+		h.Set("X-Content-Type-Options", "nosniff")
+		next.ServeHTTP(w, r)
+	})
 }
 
 func negotiatedVersion(resp protocol.Response) (string, bool) {
