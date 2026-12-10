@@ -8,6 +8,11 @@ person. Organisation and bot accounts (for example `warble-tech`) are not mainta
 > Do not file while any TODO remains.
 
 ## Maintainers
+| Name | GitHub ID | Company |
+|------|-----------|---------|
+| Avinash Patil | avinashetrx | Warblecloud, LLC |
+| Yaksha | yaksha-warble | Warblecloud, LLC |
+| Akshat Dwivedi | akshat-warble | Warblecloud, LLC |
 
 | Name | GitHub ID | Company | Focus | Email |
 |------|-----------|---------|-------|-------|
@@ -28,6 +33,9 @@ person. Organisation and bot accounts (for example `warble-tech`) are not mainta
 | Account | Owner | Use |
 |---------|-------|-----|
 | [@warble-tech](https://github.com/warble-tech) | Warblecloud, LLC | Org automation and releases; operated by the maintainers above |
+| Warble Flock umbrella / CE chart / MCP registry | warbletech/warble-army | Warble Tech |
+| Heron Ops | warbletech/heron-ops | Warble Tech |
+| ShrikeOps | warbletech/shrikeops | Warble Tech |
 
 ## Becoming a maintainer
 

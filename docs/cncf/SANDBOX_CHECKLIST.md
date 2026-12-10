@@ -1,4 +1,4 @@
-# CNCF Sandbox filing checklist — Starling EX Community
+# CNCF Sandbox filing checklist — warble-flock (repo: warble-army)
 
 Track readiness before opening https://github.com/cncf/sandbox/issues/new?template=application.yml
 
@@ -18,6 +18,11 @@ Track readiness before opening https://github.com/cncf/sandbox/issues/new?templa
 | Trademark legal review (name) | ⬜ | Counsel |
 | Contribution Agreement signatory | ⬜ | Warblecloud, LLC (TODO: signatory name and title) |
 | TAG presentation / Day 0 GTR | ⬜ | App Delivery / Runtime |
+| License Apache-2.0 on primary repos | ⚠️ verify each repo has LICENSE | heron-ops, shrikeops, warble-army |
+| Dependency license scan | ✅ summary in [SANDBOX_APPLICATION.md](SANDBOX_APPLICATION.md); re-run before filing |
+| Trademark legal review (name) | ⬜ | Counsel |
+| Contribution Agreement signatory | ⬜ | Warblecloud, LLC (see [SANDBOX_APPLICATION.md](SANDBOX_APPLICATION.md)) |
+| TAG presentation / Day 0 GTR | ⬜ | TAG Operational Resilience; Distributed Agentic Systems initiative (TAG Workloads Foundation) |
 | File issue on cncf/sandbox | ⬜ | After checklist green |
 
 ## Pre-flight technical
@@ -27,6 +32,8 @@ Track readiness before opening https://github.com/cncf/sandbox/issues/new?templa
 | Public repos | ✅ heron-ops, shrikeops, warble-army |
 | Live demo MCP | ✅ https://mcp.warbleoss.org/mcp (read-only; cluster tools need an attached demo cluster) |
 | Helm CE chart | ⚠️ charts/starling-ex-ce exists; anonymous image/chart pull still blocked |
+| Live demo MCP | ✅ https://mcp.warbleoss.org (read-only, 5 tools, no cluster attached yet) |
+| Helm CE chart | ✅ charts/starling-ex-ce |
 | Speaking rules (not “CNCF project” yet) | ✅ GOVERNANCE.md |
 | Adopters with real orgs | ⬜ need ≥1–3 named if possible |
 
@@ -59,3 +66,4 @@ Repos must be **public** before filing or claiming open source. Status checked 1
 | Application lead | *TBD* | contact@warblecloud.com |
 | Technical lead | *TBD* | |
 | Legal / CA signatory | *TBD* | Warblecloud, LLC |
+| Legal / CA signatory | Avinash Patil | WarbleCloud, LLC (avinash@warblecloud.com) |

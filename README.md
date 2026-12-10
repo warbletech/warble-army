@@ -1,4 +1,6 @@
-# Warble Army
+# Warble Flock
+
+> **Naming:** *Warble Flock* is the proposed new name for the project formerly called *Warble Army* (pending LF / AAIF and maintainer sign-off, [warble-marketing#70](https://github.com/warbletech/warble-marketing/issues/70)). The repository, image, chart and Go module paths still say `warble-army` until an org admin renames them — see [`docs/RENAME.md`](docs/RENAME.md).
 
 [![check](https://github.com/warbletech/warble-army/actions/workflows/check.yml/badge.svg)](https://github.com/warbletech/warble-army/actions/workflows/check.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/warbletech/warble-army/badge)](https://scorecard.dev/viewer/?uri=github.com/warbletech/warble-army)
@@ -6,7 +8,7 @@
 
 **Open flock of Kubernetes agents + MCP** — scan, observe, propose, remediate.
 
-> Birds of a feather: **[ShrikeOps](brand/shrike-ops/)** hunts bad config, **[Heron Ops](brand/heron-ops/)** (formerly SteadyHelm) gives agents live cluster context via MCP, **Starling EX Community** coordinates the flock (**CNCF donation planned**). Community home: **[warbleoss.org](https://warbleoss.org)**. Platform LF wing: **Frakma-X**.
+> Birds of a feather: **[Thornward](brand/thornward/)** (formerly ShrikeOps) hunts bad config, **[Fenward](brand/fenward/)** (formerly Heron Ops / SteadyHelm) gives agents live cluster context via MCP, **Starling EX Community** coordinates the flock (**CNCF donation planned**). Community home: **[warbleoss.org](https://warbleoss.org)**. Platform LF wing: **Frakma-X**.
 This repository is the **umbrella** that wires the flock together with submodules, a stable MCP tool layout, and maintenance hooks. Child product code lives in its own repos under [github.com/warbletech](https://github.com/warbletech).
 
 ```text
@@ -24,7 +26,7 @@ This repository is the **umbrella** that wires the flock together with submodule
   scanner   live MCP    self-host community edition
 ```
 
-Public demo MCP: **[https://mcp.warbleoss.org](https://mcp.warbleoss.org)**  
+Public demo MCP: **[https://mcp.warbleoss.org](https://mcp.warbleoss.org)** (scan-only until a read-only demo cluster is attached, see [`deploy/demo-cluster/`](deploy/demo-cluster/README.md); `/health` shows `"cluster"`)  
 Always-on PaaS deploy (Railway / Fly — independent of GKE): [`deploy/railway/README.md`](deploy/railway/README.md)  
 Brand map: [`docs/BRAND.md`](docs/BRAND.md) · CE plan: [`docs/STARLING_EX_CE.md`](docs/STARLING_EX_CE.md)
 
@@ -34,9 +36,9 @@ Brand map: [`docs/BRAND.md`](docs/BRAND.md) · CE plan: [`docs/STARLING_EX_CE.md
 
 | Path | Remote | Product | Role |
 |------|--------|---------|------|
-| [`shrikeops/`](shrikeops/) | [warbletech/shrikeops](https://github.com/warbletech/shrikeops) | **ShrikeOps** | Manifest / Helm security scanner |
-| [`shrikeops-demo/`](shrikeops-demo/) | [warbletech/shrikeops-demo](https://github.com/warbletech/shrikeops-demo) | ShrikeOps | Golden/bad YAML + CI demo |
-| [`heron-ops/`](heron-ops/) | [warbletech/heron-ops](https://github.com/warbletech/heron-ops) | **Heron Ops** | Live Kubernetes MCP (stdio + HTTP; was SteadyHelm) |
+| [`shrikeops/`](shrikeops/) | [warbletech/thornward](https://github.com/warbletech/thornward) | **Thornward** (formerly ShrikeOps) | Manifest / Helm security scanner |
+| [`shrikeops-demo/`](shrikeops-demo/) | [warbletech/thornward-demo](https://github.com/warbletech/thornward-demo) | Thornward | Golden/bad YAML + CI demo |
+| [`heron-ops/`](heron-ops/) | [warbletech/fenward](https://github.com/warbletech/fenward) | **Fenward** (formerly Heron Ops) | Live Kubernetes MCP (stdio + HTTP; was SteadyHelm) |
 | [`starling/`](starling/) | [warbletech/starling](https://github.com/warbletech/starling) | Starling | CLI **release channel** (binaries; full product source private) |
 
 Umbrella-owned (not submodules):
@@ -45,7 +47,7 @@ Umbrella-owned (not submodules):
 |------|---------|
 | [`mcp/`](mcp/) | Stable MCP tool schemas + Starling Lite facade |
 | [`deploy/agentgateway/`](deploy/agentgateway/) | Agent Gateway + public `/lite` Ingress |
-| [`brand/`](brand/) | Heron Ops + ShrikeOps logos |
+| [`brand/`](brand/) | Fenward + Thornward logos (legacy Heron Ops / ShrikeOps logos kept) |
 | [`docs/`](docs/) | Architecture, brand, CE plan, safety |
 | [`scripts/`](scripts/) | Submodule sync, hook install, checks |
 | [`.githooks/`](.githooks/) | Pre-commit / commit-msg / pre-push |
@@ -53,6 +55,8 @@ Umbrella-owned (not submodules):
 ---
 
 ## Quick start
+
+> **Evaluating the project?** Follow [`QUICKSTART.md`](QUICKSTART.md): a 15-minute path from clone to a dry-run fix on a local kind cluster, or a 2-minute check against the public demo.
 
 ### 1. Clone with submodules
 
@@ -88,11 +92,11 @@ make starling-lite
   --registry=mcp/tools/registry.json
 ```
 
-Or SteadyHelm alone (cluster tools only):
+Or Fenward alone (cluster tools only; formerly Heron Ops / SteadyHelm):
 
 ```bash
-make heron-ops
-./bin/heron-ops --mode=readonly --transport=stdio
+make fenward
+./bin/fenward --mode=readonly --transport=stdio
 ```
 
 Cursor / Claude Desktop (full flock tools):
@@ -208,6 +212,24 @@ Authoritative registry: [`mcp/tools/registry.json`](mcp/tools/registry.json).
 
 Safety defaults: readonly mode, namespace allowlists, dry-run first. See [`docs/safety.md`](docs/safety.md).
 
+### Avirka / LLM provider
+
+`propose_remediation_llm` can ask an LLM for a patch when the built-in rules have no fix. Pick the provider
+with `LLM_PROVIDER=vertex|openai|ollama|avirka` (unset = disabled). Every provider's output goes through the
+same guardrails (strict parsing, denylist, re-scan, dry-run) and is never applied automatically.
+
+**Avirka** is Warble's small Kubernetes/SRE model family (Gemma-4 E4B base + LoRA specialists). Its weights are
+**not published on Hugging Face yet**; the HF link will be added here once it exists. To use an Avirka
+endpoint you host yourself (OpenAI-compatible, for example vLLM):
+
+```bash
+LLM_PROVIDER=avirka AVIRKA_BASE_URL=https://<your-endpoint>/v1 AVIRKA_API_KEY=<from your secret store> \
+  ./bin/starling-lite --mode=readonly --transport=stdio --registry=mcp/tools/registry.json
+```
+
+Env reference: [`mcp/starling-lite/README.md`](mcp/starling-lite/README.md). HF publishing drafts and status
+(issue #19): [`docs/huggingface/`](docs/huggingface/README.md).
+
 ---
 
 ## CI
@@ -234,9 +256,11 @@ make registry && make starling-lite && make test-mcp
 | [`docs/CI.md`](docs/CI.md) · [`docs/RELEASING.md`](docs/RELEASING.md) · [`docs/LABELS.md`](docs/LABELS.md) | CI/forks, release process, label taxonomy · [`CHANGELOG.md`](CHANGELOG.md) |
 | [`docs/STARLING_EX_CE.md`](docs/STARLING_EX_CE.md) | Starling EX Community + CNCF donation plan |
 | [`docs/HERON_OPS_RENAME.md`](docs/HERON_OPS_RENAME.md) | SteadyHelm → Heron Ops checklist |
+| [`docs/FENWARD_THORNWARD_RENAME.md`](docs/FENWARD_THORNWARD_RENAME.md) | Heron Ops → Fenward, ShrikeOps → Thornward |
 | [`docs/architecture.md`](docs/architecture.md) | Technical stack, OSS vs SaaS |
 | [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | Submodules, remotes, hooks, release pins |
 | [`docs/safety.md`](docs/safety.md) | RBAC, write gates, audit |
+| [`docs/huggingface/`](docs/huggingface/README.md) | Avirka on Hugging Face: draft model card, contributing guide, licence questions, status (not published yet) |
 | [`docs/sandbox.md`](docs/sandbox.md) | Per-project sandbox namespace (`charts/project-sandbox`, `sandbox_project` tool) |
 | [`docs/gke-pdb-unpermissive-2026-07.md`](docs/gke-pdb-unpermissive-2026-07.md) | GKE Active Assist PDB fix on `warble-cluster` |
 | [`mcp/README.md`](mcp/README.md) | Tool layout + client setup |
@@ -255,6 +279,20 @@ make registry && make starling-lite && make test-mcp
 - Discord · Office Hours — see [warbletech/community](https://github.com/warbletech/community)
 - Product site: [warblecloud.com](https://warblecloud.com)
 
+## Funding
+
+**No funding campaign is live yet.** There is no GitHub Sponsors page, Open
+Collective page or LFX Crowdfunding project for this project today.
+
+The plan is to use [LFX Crowdfunding](https://crowdfunding.linuxfoundation.org/)
+(no platform fee; the Linux Foundation holds and disburses funds) once the
+project has a public maintainer group and a written spending policy. Funds
+would not be for commercial Warble products. Until then, the most useful help is
+code, reviews, docs, adopters and maintainers: see
+[docs/cncf/CONTRIBUTING.md](docs/cncf/CONTRIBUTING.md) and
+[ROADMAP.md](ROADMAP.md). [.github/FUNDING.yml](.github/FUNDING.yml) is a
+commented placeholder, so no Sponsor button appears until a real page exists.
+
 ---
 
 ## License
@@ -262,4 +300,4 @@ make registry && make starling-lite && make test-mcp
 - **Umbrella docs & schemas** in this repo: Apache-2.0 (unless noted).
 - **Submodules:** each carries its own LICENSE (Apache-2.0 for ShrikeOps / SteadyHelm / Starling release).
 
-© Warble Cloud / ChirpStack LLP.
+© WarbleCloud, LLC.

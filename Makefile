@@ -1,4 +1,4 @@
-.PHONY: help hooks submodules status registry starling-lite steadyhelm test-mcp agent-demo \
+.PHONY: help hooks submodules status registry starling-lite fenward heron-ops steadyhelm test-mcp agent-demo \
 	agentgateway-bin agentgateway-local agentgateway-image agentgateway-apply \
 	railway-image railway-run ce-up ce-preview ce-docker ce-helm-template ce-down ce-smoke ce-status \
 	ops-smoke ops-deploy sandbox-test sandbox-template clean
@@ -11,12 +11,12 @@ RAILWAY_IMAGE ?= starling-lite:railway
 CE_PORT ?= 8822
 
 help:
-	@echo "Warble Army targets:"
+	@echo "Warble Flock targets:"
 	@echo "  make hooks              install .githooks"
 	@echo "  make submodules         init/update submodules"
 	@echo "  make status             submodule + registry status"
 	@echo "  make registry           validate mcp/tools registry"
-	@echo "  make steadyhelm         build SteadyHelm → bin/"
+	@echo "  make fenward            build Fenward (formerly Heron Ops / SteadyHelm) → bin/"
 	@echo "  make starling-lite      build Starling Lite MCP → bin/"
 	@echo "  make test-mcp           tools/list smoke (stdio)"
 	@echo "  make agent-demo         HTTP MCP + reflexion on bad manifest"
@@ -51,11 +51,15 @@ status:
 registry:
 	./scripts/check-mcp-registry.sh
 
-steadyhelm heron-ops:
+# Fenward was Heron Ops (and SteadyHelm before that). The submodule path stays
+# heron-ops/ until the submodules are bumped past the rename; see
+# docs/FENWARD_THORNWARD_RENAME.md. heron-ops and steadyhelm remain aliases.
+fenward steadyhelm heron-ops:
 	mkdir -p $(BIN)
-	cd heron-ops && go build -o $(BIN)/heron-ops .
-	ln -sfn heron-ops $(BIN)/steadyhelm
-	@echo "built $(BIN)/heron-ops (alias: $(BIN)/steadyhelm)"
+	cd heron-ops && go build -o $(BIN)/fenward .
+	ln -sfn fenward $(BIN)/heron-ops
+	ln -sfn fenward $(BIN)/steadyhelm
+	@echo "built $(BIN)/fenward (aliases: $(BIN)/heron-ops, $(BIN)/steadyhelm)"
 
 starling-lite: registry
 	mkdir -p $(BIN)
@@ -100,6 +104,10 @@ agentgateway-bin:
 agentgateway-local: agentgateway-bin
 	$(BIN)/agentgateway -f $(ROOT)/deploy/agentgateway/config.local.yaml
 
+# Pushes $(REGISTRY)/starling-lite:latest for the existing GKE manifest.
+# The Helm chart does not use that tag. Its image is
+# ghcr.io/warbletech/warble-army/starling-lite:<full git sha>, published by
+# .github/workflows/publish-starling-lite.yml.
 agentgateway-image:
 	@command -v docker >/dev/null || { echo "docker required for image build"; exit 1; }
 	docker build -f deploy/agentgateway/Dockerfile.starling-lite \

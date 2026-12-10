@@ -1,6 +1,6 @@
 # Contributing to Starling EX Community
 
-Thanks for contributing to the **Starling EX Community** flock (Warble Army umbrella, Heron Ops, ShrikeOps, Starling Lite).
+Thanks for contributing to the **Starling EX Community** flock (Warble Flock umbrella, Heron Ops, ShrikeOps, Starling Lite).
 
 ## Code of Conduct
 
@@ -15,7 +15,7 @@ All participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 | ShrikeOps scanner | [warbletech/shrikeops](https://github.com/warbletech/shrikeops) |
 | Scanner demos | [warbletech/shrikeops-demo](https://github.com/warbletech/shrikeops-demo) |
 
-## Development setup (army)
+## Development setup (Warble Flock umbrella)
 
 ```bash
 git clone --recurse-submodules https://github.com/warbletech/warble-army.git
@@ -67,3 +67,4 @@ See [MAINTAINERS.md](MAINTAINERS.md).
 ## CNCF
 
 This flock is **planning a CNCF Sandbox donation**. See [SANDBOX_APPLICATION.md](SANDBOX_APPLICATION.md). Until accepted, Warblecloud, LLC stewards the project; do not claim “CNCF project” status.
+This flock is **planning a foundation Sandbox donation**. See [SANDBOX_APPLICATION.md](SANDBOX_APPLICATION.md). Until accepted, WarbleCloud, LLC stewards the project; do not claim “CNCF project” status.

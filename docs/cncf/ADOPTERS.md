@@ -5,6 +5,7 @@ Organizations and teams using components of Starling EX Community (Heron Ops, Sh
 | Organization | Contact | Components | Notes |
 |--------------|---------|------------|-------|
 | Warblecloud, LLC (Warble Cloud) | contact@warblecloud.com | Full flock, public MCP demo | Steward / dogfood |
+| WarbleCloud, LLC | contact@warblecloud.com | Full flock, public MCP demo | Steward / dogfood |
 
 ## Add your organization
 
