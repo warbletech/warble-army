@@ -53,7 +53,7 @@ make starling-lite
 
 `scan_*` shells out to `pluto`, `polaris` and `kube-score`. If any is missing, results come back
 `"incomplete": true` with grade `N/A`. That means *not scanned*, not a pass. These are the versions pinned in
-`deploy/railway/Dockerfile` (Linux amd64 shown; use `darwin` / `arm64` as needed):
+`deploy/optional/railway/Dockerfile` (optional PaaS image; Linux amd64 shown; use `darwin` / `arm64` as needed):
 
 ```bash
 mkdir -p ~/.local/bin && cd ~/.local/bin

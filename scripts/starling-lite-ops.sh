@@ -79,9 +79,9 @@ cmd_smoke() {
 cmd_railway-up() {
   need railway
   railway whoami >/dev/null || die "run: railway login"
-  log "deploying from $ROOT (Dockerfile deploy/railway/Dockerfile)"
+  log "deploying from $ROOT (Dockerfile deploy/optional/railway/Dockerfile)"
   if [[ ! -f "$ROOT/railway.toml" ]]; then
-    cp "$ROOT/deploy/railway/railway.toml" "$ROOT/railway.toml" 2>/dev/null || true
+    cp "$ROOT/deploy/optional/railway/railway.toml" "$ROOT/railway.toml" 2>/dev/null || true
   fi
   railway variable set \
     STARLING_MODE=readonly \

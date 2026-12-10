@@ -2,6 +2,35 @@
 project: ""
 namespace: ""
 
+# Cloud provider. gcp is Google Kubernetes Engine (GKE), the default.
+# azure is Azure Kubernetes Service (AKS).
+#   helm template -f values-gcp.yaml --set project=<slug>
+#   helm template -f values-azure.yaml --set project=<slug>
+provider: gcp
+
+# The sandbox quota forbids PersistentVolumeClaims. storageClass is recorded
+# on the namespace as the provider default and is not used to create a volume.
+providers:
+  gcp:
+    platform: gke
+    registry: us-central1-docker.pkg.dev
+    storageClass: premium-rwo
+  azure:
+    platform: aks
+    registry: example.azurecr.io
+    storageClass: managed-csi
+
+# Leave empty to run on any node.
+# GKE: cloud.google.com/gke-nodepool
+# AKS: kubernetes.azure.com/mode
+nodeSelector: {}
+
+# Off by default. The sandbox ServiceAccount does not mount a token.
+workloadIdentity:
+  enabled: false
+  gcpServiceAccount: ""
+  azureClientId: ""
+
 # Pod Security Admission level enforced on the namespace.
 podSecurity: restricted
 

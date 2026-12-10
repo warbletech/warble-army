@@ -81,17 +81,20 @@ HTTP (agents / Reflexion):
 curl -s localhost:8822/health
 ```
 
-### Always-on PaaS (Railway / Fly / Render)
+### Cluster install (GKE or AKS)
 
-Independent of GKE — scan tools work with **no** kubeconfig:
+GKE is the default. AKS is `provider: azure` / `PROVIDER=azure`. See [`deploy/providers/README.md`](../../deploy/providers/README.md).
+
+### Optional PaaS image
+
+Scan tools work with **no** kubeconfig. This image is optional and is not the GKE or AKS path:
 
 ```bash
-# Docker (same image Railway uses)
 make railway-image
 make railway-run   # http://127.0.0.1:8080/health  and  /mcp
 ```
 
-See [`deploy/railway/README.md`](../../deploy/railway/README.md) for Railway deploy steps and env vars (`PORT`, `KUBECONFIG_B64`).
+See [`deploy/optional/railway/README.md`](../../deploy/optional/railway/README.md) for env vars (`PORT`, `KUBECONFIG_B64`).
 
 ### MCP client config
 

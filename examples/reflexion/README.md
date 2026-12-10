@@ -23,10 +23,10 @@ make starling-lite
 
 ```bash
 # Python 3.10+
-pip install -r agents/reflexion/requirements.txt   # empty / stdlib only
+pip install -r examples/reflexion/requirements.txt   # empty / stdlib only
 
 # Scan a bad manifest through the loop
-python3 agents/reflexion/run.py \
+python3 examples/reflexion/run.py \
   --mcp http://127.0.0.1:8822/mcp \
   --path shrikeops-demo/k8s/bad/root-container.yaml
 ```
@@ -34,7 +34,7 @@ python3 agents/reflexion/run.py \
 ## Output
 
 - stdout: summary table (score, findings, proposals)
-- `agents/reflexion/traces/trace-*.jsonl` — training / audit data
+- `examples/reflexion/traces/trace-*.jsonl` — training / audit data
 
 ## Roadmap
 
@@ -55,5 +55,5 @@ is kept. Disable with `--no-llm-fallback`. Proposals are never applied.
 ## Tests
 
 ```bash
-python3 -m unittest discover -s agents/reflexion/tests -v
+python3 -m unittest discover -s examples/reflexion/tests -v
 ```

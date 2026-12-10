@@ -1,9 +1,22 @@
+{{- $name := include "starling-ex-ce.providerName" . -}}
+{{- $cfg := index .Values.providers $name -}}
+{{- $anns := dict "warblecloud.com/provider" $name "warblecloud.com/platform" $cfg.platform -}}
+{{- if .Values.applyProviderAnnotations -}}
+{{- range $k, $v := $cfg.serviceAnnotations -}}
+{{- $_ := set $anns $k (toString $v) -}}
+{{- end -}}
+{{- end -}}
+{{- range $k, $v := .Values.service.annotations -}}
+{{- $_ := set $anns $k (toString $v) -}}
+{{- end -}}
 apiVersion: v1
 kind: Service
 metadata:
   name: {{ include "starling-ex-ce.fullname" . }}
   labels:
     {{- include "starling-ex-ce.labels" . | nindent 4 }}
+  annotations:
+    {{- toYaml $anns | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
   selector:

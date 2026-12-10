@@ -1,105 +1,84 @@
 # Warble Flock
 
-> **Naming:** *Warble Flock* is the proposed new name for the project formerly called *Warble Army* (pending LF / AAIF and maintainer sign-off, [warble-marketing#70](https://github.com/warbletech/warble-marketing/issues/70)). The repository, image, chart and Go module paths still say `warble-army` until an org admin renames them — see [`docs/RENAME.md`](docs/RENAME.md).
+> **Naming:** *Warble Flock* is the name used in these docs for the project in this repository (formerly *Warble Army*). The repository, image, chart, and Go module paths still say `warble-army`. See [`docs/RENAME.md`](docs/RENAME.md).
 
 [![check](https://github.com/warbletech/warble-army/actions/workflows/check.yml/badge.svg)](https://github.com/warbletech/warble-army/actions/workflows/check.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/warbletech/warble-army/badge)](https://scorecard.dev/viewer/?uri=github.com/warbletech/warble-army)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-**Open flock of Kubernetes agents + MCP** — scan, observe, propose, remediate.
+Warble Flock is an open set of Kubernetes agents and an MCP server. It scans manifests, reads cluster state, and proposes guardrailed remediations. The flock is [Thornward](brand/thornward/) (manifest and Helm scanning), [Fenward](brand/fenward/) (live cluster tools over MCP), and Starling Lite (one MCP facade in front of both). Starling EX Community is the self-hosted packaging: a Helm chart and an Agent Gateway deploy.
 
-> Birds of a feather: **[Thornward](brand/thornward/)** (formerly ShrikeOps) hunts bad config, **[Fenward](brand/fenward/)** (formerly Heron Ops / SteadyHelm) gives agents live cluster context via MCP, **Starling EX Community** coordinates the flock (**CNCF donation planned**). Community home: **[warbleoss.org](https://warbleoss.org)**. Platform LF wing: **Frakma-X**.
-This repository is the **umbrella** that wires the flock together with submodules, a stable MCP tool layout, and maintenance hooks. Child product code lives in its own repos under [github.com/warbletech](https://github.com/warbletech).
+This repository is the umbrella. It holds the MCP tool layout, the community chart, deploy manifests, and maintenance hooks. Product code for Thornward and Fenward lives in sibling repositories under [github.com/warbletech](https://github.com/warbletech). Community home: [warbleoss.org](https://warbleoss.org).
+
+The copyright holder and steward is **Warblecloud, LLC**. Lead maintainer: **Avinash Patil**. Contributors **Jaydip Jadeja** and **Sushant Patil** (platform engineers, docs and code review) are listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+## Features
+
+- **Scan.** `scan_manifest` and `scan_helm` run Thornward (Pluto, Polaris, kube-score) and return a score plus findings.
+- **Cluster read.** Fenward tools such as `cluster_summary`, `list_pods`, and `get_pod_logs` use the kubeconfig you pass in. They are hidden when no cluster is attached.
+- **Remediate.** `propose_remediation` returns a dry-run patch. `apply_remediation` stays behind read-write mode, a namespace allowlist, and `confirm=true`.
+- **One MCP server.** Starling Lite speaks MCP (stdio or HTTP) and dispatches the tool registry in [`mcp/tools/registry.json`](mcp/tools/registry.json).
+- **Starling EX Community chart.** `charts/starling-ex-ce` installs that server with a read-only ClusterRole. Public Ingress refuses to render without forward auth.
+- **Project sandbox.** `charts/project-sandbox` creates a restricted namespace (default-deny network, no Service account token, no PVCs) for one project task.
+- **Agent Gateway.** `deploy/agentgateway` federates MCP in-cluster. GKE is the default overlay. AKS is the other overlay.
+- **Provider choice.** Storage class, load-balancer annotations, workload identity, registry, and node selector are selected per provider. They are not hardcoded into the base manifests.
+
+Commercial Warble Cloud login, multi-tenant history, and the private `warble-core` tree are outside this repository.
+
+## Architecture
 
 ```text
   IDE / Claude / Cursor / custom agent
               │  MCP (JSON-RPC 2.0)
               ▼
-     mcp/starling-lite   ← tool registry (this repo)
-      ├── scan_*         → ShrikeOps
-      ├── cluster_*      → Heron Ops (SteadyHelm → heron-ops)
-      └── remediate_*    → dry-run patches (guardrailed)
+     mcp/starling-lite          tool registry (this repo)
+      ├── scan_*                Thornward
+      ├── cluster_*             Fenward
+      └── remediate_*           dry-run patches
               │
-     ┌────────┼────────┐
-     ▼        ▼        ▼
- ShrikeOps  Heron Ops   Starling EX CE (warbleoss.org)
-  scanner   live MCP    self-host community edition
+     ┌────────┼─────────────┐
+     ▼        ▼             ▼
+  Thornward  Fenward    Starling EX Community
+  scanner    live MCP    Helm chart + Agent Gateway
+                              │
+                    ┌─────────┴──────────┐
+                    ▼                    ▼
+              GKE (default)            AKS
+              GAR, NEG,                ACR, Azure LB,
+              premium-rwo              managed-csi
 ```
 
-Public demo MCP: **[https://mcp.warbleoss.org](https://mcp.warbleoss.org)** (scan-only until a read-only demo cluster is attached, see [`deploy/demo-cluster/`](deploy/demo-cluster/README.md); `/health` shows `"cluster"`)  
-Always-on PaaS deploy (Railway / Fly — independent of GKE): [`deploy/railway/README.md`](deploy/railway/README.md)  
-Brand map: [`docs/BRAND.md`](docs/BRAND.md) · CE plan: [`docs/STARLING_EX_CE.md`](docs/STARLING_EX_CE.md)
+| Path | Remote | Role |
+|------|--------|------|
+| [`shrikeops/`](shrikeops/) | [warbletech/thornward](https://github.com/warbletech/thornward) | Thornward scanner |
+| [`shrikeops-demo/`](shrikeops-demo/) | [warbletech/thornward-demo](https://github.com/warbletech/thornward-demo) | Golden and bad YAML samples |
+| [`heron-ops/`](heron-ops/) | [warbletech/fenward](https://github.com/warbletech/fenward) | Fenward cluster MCP |
+| [`starling/`](starling/) | [warbletech/starling](https://github.com/warbletech/starling) | Starling CLI release channel |
 
----
-
-## Submodules
-
-| Path | Remote | Product | Role |
-|------|--------|---------|------|
-| [`shrikeops/`](shrikeops/) | [warbletech/thornward](https://github.com/warbletech/thornward) | **Thornward** (formerly ShrikeOps) | Manifest / Helm security scanner |
-| [`shrikeops-demo/`](shrikeops-demo/) | [warbletech/thornward-demo](https://github.com/warbletech/thornward-demo) | Thornward | Golden/bad YAML + CI demo |
-| [`heron-ops/`](heron-ops/) | [warbletech/fenward](https://github.com/warbletech/fenward) | **Fenward** (formerly Heron Ops) | Live Kubernetes MCP (stdio + HTTP; was SteadyHelm) |
-| [`starling/`](starling/) | [warbletech/starling](https://github.com/warbletech/starling) | Starling | CLI **release channel** (binaries; full product source private) |
-
-Umbrella-owned (not submodules):
-
-| Path | Purpose |
-|------|---------|
-| [`mcp/`](mcp/) | Stable MCP tool schemas + Starling Lite facade |
-| [`deploy/agentgateway/`](deploy/agentgateway/) | Agent Gateway + public `/lite` Ingress |
-| [`brand/`](brand/) | Fenward + Thornward logos (legacy Heron Ops / ShrikeOps logos kept) |
-| [`docs/`](docs/) | Architecture, brand, CE plan, safety |
-| [`scripts/`](scripts/) | Submodule sync, hook install, checks |
-| [`.githooks/`](.githooks/) | Pre-commit / commit-msg / pre-push |
-
----
+Umbrella-owned paths: [`mcp/`](mcp/), [`charts/`](charts/), [`deploy/`](deploy/), [`brand/`](brand/), [`docs/`](docs/), [`scripts/`](scripts/).
 
 ## Quick start
 
-> **Evaluating the project?** Follow [`QUICKSTART.md`](QUICKSTART.md): a 15-minute path from clone to a dry-run fix on a local kind cluster, or a 2-minute check against the public demo.
-
-### 1. Clone with submodules
+Evaluating the project: [`QUICKSTART.md`](QUICKSTART.md) (public demo, or a local kind cluster and a dry-run fix).
 
 ```bash
 git clone --recurse-submodules https://github.com/warbletech/warble-army.git
 cd warble-army
-```
-
-If you already cloned without submodules:
-
-```bash
-./scripts/submodules.sh init
-# or: git submodule update --init --recursive
-```
-
-### 2. Install git hooks (required for contributors)
-
-```bash
 ./scripts/install-hooks.sh
-```
 
-Hooks live in `.githooks/` (`core.hooksPath`). They:
-
-- block commits that leave submodules dirty or on detached unintended SHAs without intent
-- enforce [Conventional Commits](https://www.conventionalcommits.org/)
-- on push, verify submodule gitlinks still resolve
-
-### 3. Run the OSS MCP (Starling Lite — recommended)
-
-```bash
 make starling-lite
 ./bin/starling-lite --mode=readonly --transport=stdio \
   --registry=mcp/tools/registry.json
 ```
 
-Or Fenward alone (cluster tools only; formerly Heron Ops / SteadyHelm):
+Fenward alone (cluster tools):
 
 ```bash
 make fenward
 ./bin/fenward --mode=readonly --transport=stdio
 ```
 
-Cursor / Claude Desktop (full flock tools):
+Cursor or Claude Desktop:
 
 ```json
 {
@@ -113,191 +92,182 @@ Cursor / Claude Desktop (full flock tools):
 }
 ```
 
-See [`mcp/README.md`](mcp/README.md) and [`mcp/starling-lite/README.md`](mcp/starling-lite/README.md).
-
-### 4. Reflexion agent demo
+Render the community chart (no cluster write). `image.tag` has to be a full git SHA the image workflow has published; `local` only renders:
 
 ```bash
-make agent-demo
-# or manually:
-./bin/starling-lite --transport=http --addr=:8822 &
-python3 agents/reflexion/run.py --path shrikeops-demo/k8s/bad/root-container.yaml
+helm template starling-ex-ce charts/starling-ex-ce \
+  --set image.tag=local \
+  -f charts/starling-ex-ce/values-gcp.yaml
 ```
 
-### 5. Agent Gateway front door (recommended for multi-client)
+## Provider selection
 
-[Agentgateway](https://agentgateway.dev) federates MCP, CORS, metrics, and optional LLM routing:
+**GCP (Google Kubernetes Engine) is the default. Azure (Azure Kubernetes Service) is explicit.**
+
+| | GKE (`gcp`) | AKS (`azure`) |
+|--|-------------|---------------|
+| Helm values | [`charts/starling-ex-ce/values-gcp.yaml`](charts/starling-ex-ce/values-gcp.yaml) | [`charts/starling-ex-ce/values-azure.yaml`](charts/starling-ex-ce/values-azure.yaml) |
+| Sandbox values | [`charts/project-sandbox/values-gcp.yaml`](charts/project-sandbox/values-gcp.yaml) | [`charts/project-sandbox/values-azure.yaml`](charts/project-sandbox/values-azure.yaml) |
+| Agent Gateway | [`deploy/agentgateway/k8s/overlays/gcp`](deploy/agentgateway/k8s/overlays/gcp) | [`deploy/agentgateway/k8s/overlays/azure`](deploy/agentgateway/k8s/overlays/azure) |
+| Registry | Google Artifact Registry (GAR) | Azure Container Registry (ACR) |
+| Service annotation | `cloud.google.com/neg` | `service.beta.kubernetes.io/azure-load-balancer-*` |
+| Storage class | `premium-rwo` | `managed-csi` |
+| Workload identity | `iam.gke.io/gcp-service-account` | `azure.workload.identity/client-id` |
+| Node selector | `cloud.google.com/gke-nodepool` | `kubernetes.azure.com/mode` |
+| Image build | [`deploy/providers/gcp/cloudbuild.yaml`](deploy/providers/gcp/cloudbuild.yaml) | [`deploy/providers/azure/build.sh`](deploy/providers/azure/build.sh) |
+
+The base manifests under `deploy/agentgateway/k8s/base` have no cloud annotations and no registry host. Overlays add them. Helm charts keep the published image on GHCR. Set `image.repository` when the cluster should pull from GAR or ACR instead.
+
+Ingress class stays `nginx` on both providers, because the chart's auth check is nginx `auth-url`. For Application Gateway, set `ingress.className`.
 
 ```bash
-# Terminal A
-make starling-lite
-./bin/starling-lite --mode=readonly --transport=http --addr=:8822 \
-  --registry=mcp/tools/registry.json
+# GKE (default)
+helm template starling-ex-ce charts/starling-ex-ce \
+  --set image.tag=<published-git-sha> \
+  -f charts/starling-ex-ce/values-gcp.yaml
 
-# Terminal B
-make agentgateway-local
-# MCP:   http://127.0.0.1:3000/mcp
-# Admin: http://127.0.0.1:15000/ui/
-
-python3 agents/reflexion/run.py --mcp http://127.0.0.1:3000/mcp \
-  --path shrikeops-demo/k8s/bad/root-container.yaml
-```
-
-K8s (replaces the parked nginx stub in `warblecloud-ai`):
-
-```bash
-make agentgateway-image   # needs docker + AR push access
+kubectl kustomize deploy/agentgateway/k8s/overlays/gcp
 make agentgateway-apply
+
+# AKS
+helm template starling-ex-ce charts/starling-ex-ce \
+  --set image.tag=<published-git-sha> \
+  -f charts/starling-ex-ce/values-azure.yaml
+
+kubectl kustomize deploy/agentgateway/k8s/overlays/azure
+PROVIDER=azure make agentgateway-apply
+
+# Same choice for the project sandbox
+helm template sbx-demo charts/project-sandbox \
+  --set project=demo \
+  -f charts/project-sandbox/values-azure.yaml
+
+# Render both providers (Helm, kustomize, kubeconform when installed)
+make provider-manifests
 ```
 
-**Public (always-on):** [https://mcp.warbleoss.org](https://mcp.warbleoss.org)
+`CE_PROVIDER=azure ./scripts/install.sh helm-template` selects the AKS values file. The default is `gcp`.
 
-Full docs: [`deploy/agentgateway/README.md`](deploy/agentgateway/README.md).
-
-### 6. Scan manifests (ShrikeOps)
+Workload identity, a node-pool selector, and a PVC are off in the default apply. Turn them on in the Helm values (`workloadIdentity.enabled`, `nodeSelector`, `persistence.enabled`) or render the kustomize add-ons:
 
 ```bash
-cd shrikeops/scanner
-go run ./cmd/cli/main.go scan ../../shrikeops-demo/k8s/bad/root-container.yaml
+kubectl kustomize deploy/agentgateway/k8s/overlays/gcp-with-addons
+kubectl kustomize deploy/agentgateway/k8s/overlays/azure-with-addons
 ```
 
----
+Replace `PROJECT_ID`, the AKS client id, `example.azurecr.io`, and the node pool name before applying those add-ons. Full notes: [`deploy/providers/README.md`](deploy/providers/README.md).
 
-## Leverage roadmap (OSS)
+## Configuration
 
-| Phase | What | Status |
-|-------|------|--------|
-| **0** | Umbrella + submodules + hooks + master docs | **done** |
-| **1** | Heron Ops embed API (`pkg/mcpserver`, was SteadyHelm) | **done** |
-| **2** | Starling Lite facade + public `/lite` MCP | **done** |
-| **3** | Reflexion actor/critic scaffold | **scaffold** |
-| **4** | Heron Ops rename + warbleoss.org CE packaging | **in progress** |
-| **5** | Starling EX Community Edition on warbleoss.org | planned |
-| **6** | Plugin protocol + SARIF / GitHub Checks | planned |
+Starling Lite flags (names unchanged):
 
-**SaaS boundary:** Warble Cloud login, multi-tenant score history, and private `warble-core` stay commercial. Local kubeconfig + dry-run remediations stay OSS.
+| Flag | Default | Meaning |
+|------|---------|---------|
+| `--mode` | `readonly` | `readonly` or `readwrite` |
+| `--transport` | `stdio` | `stdio` or `http` |
+| `--registry` | | Path to `mcp/tools/registry.json` |
+| `--addr` | `:8822` | HTTP listen address |
 
----
+Chart values that matter for a cluster install:
 
-## Maintain submodules
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `provider` | `gcp` | `gcp` (GKE) or `azure` (AKS) |
+| `image.repository` | GHCR `starling-lite` | Override with a GAR or ACR repository |
+| `image.tag` | empty | Required. Full git SHA already pushed |
+| `applyProviderAnnotations` | `true` | Emit NEG (GKE) or Azure LB annotations |
+| `workloadIdentity.enabled` | `false` | GKE or AKS workload identity |
+| `nodeSelector` | `{}` | GKE node pool or AKS agent pool |
+| `persistence.enabled` | `false` | PVC using the provider storage class |
+| `ingress.enabled` | `false` | Public Ingress. Requires `ingress.auth.url` |
+| `mode` | `readonly` | MCP mode |
+
+`LLM_PROVIDER=vertex|openai|ollama|avirka` enables `propose_remediation_llm`. Output still goes through the same guardrails and is not applied automatically. Env reference: [`mcp/starling-lite/README.md`](mcp/starling-lite/README.md).
 
 ```bash
-./scripts/submodules.sh status     # dirty? ahead/behind?
-./scripts/submodules.sh update     # fetch + checkout tracked branches
-./scripts/submodules.sh bump       # advance gitlinks to latest remote tips (working tree)
-./scripts/submodules.sh remote-add # re-add remotes if someone nuked origin
+make registry && make starling-lite && make test-mcp
 ```
 
-Details: [`docs/MAINTAINING.md`](docs/MAINTAINING.md).
+Submodule maintenance: [`docs/MAINTAINING.md`](docs/MAINTAINING.md).
 
-After bumping pins, commit **only** the gitlink change on this umbrella:
+## Optional components
 
-```bash
-git add shrikeops heron-ops starling shrikeops-demo
-git commit -m "chore(submodules): bump flock to latest"
-```
+These are not required for the MCP server, the charts, or a GKE/AKS deploy. Core tool names, CLI flags, chart names, and API fields are unchanged.
 
----
+| Path | What it is |
+|------|------------|
+| [`deploy/optional/railway/`](deploy/optional/railway/) | Optional PaaS image (Railway, Fly, or Render). Not a cluster install. |
+| [`deploy/optional/demo-cluster/`](deploy/optional/demo-cluster/) | Optional read-only kubeconfig for a demo cluster. |
+| [`examples/reflexion/`](examples/reflexion/) | Optional actor/critic demo. `make agent-demo` runs it. |
+| `overlays/*/components/` | Optional workload identity, node selector, and persistence. |
+| `overlays/*-with-addons/` | Renders those components. Not the default apply. |
 
-## MCP tools (summary)
+`make railway-image` still builds the optional PaaS image. `make agent-demo` still runs the reflexion example.
+
+## MCP tools
 
 Authoritative registry: [`mcp/tools/registry.json`](mcp/tools/registry.json).
 
 | Group | Examples | Backend |
 |-------|----------|---------|
-| **Cluster (read)** | `cluster_summary`, `list_pods`, `get_pod_logs` | SteadyHelm |
-| **Cluster (write)** | `scale_deployment`, `delete_pod` | SteadyHelm (`--mode=readwrite`) |
-| **Scan** | `scan_manifest`, `scan_helm` | ShrikeOps |
-| **Remediate** | `propose_remediation`, `apply_remediation` | Starling Lite (dry-run default) |
+| Cluster (read) | `cluster_summary`, `list_pods`, `get_pod_logs` | Fenward |
+| Cluster (write) | `scale_deployment`, `delete_pod` | Fenward (`--mode=readwrite`) |
+| Scan | `scan_manifest`, `scan_helm` | Thornward |
+| Remediate | `propose_remediation`, `apply_remediation` | Starling Lite (dry-run default) |
 
 Safety defaults: readonly mode, namespace allowlists, dry-run first. See [`docs/safety.md`](docs/safety.md).
 
-### Avirka / LLM provider
+## Contributing
 
-`propose_remediation_llm` can ask an LLM for a patch when the built-in rules have no fix. Pick the provider
-with `LLM_PROVIDER=vertex|openai|ollama|avirka` (unset = disabled). Every provider's output goes through the
-same guardrails (strict parsing, denylist, re-scan, dry-run) and is never applied automatically.
+Contributions are welcome under the project's governance.
 
-**Avirka** is Warble's small Kubernetes/SRE model family (Gemma-4 E4B base + LoRA specialists). Its weights are
-**not published on Hugging Face yet**; the HF link will be added here once it exists. To use an Avirka
-endpoint you host yourself (OpenAI-compatible, for example vLLM):
-
-```bash
-LLM_PROVIDER=avirka AVIRKA_BASE_URL=https://<your-endpoint>/v1 AVIRKA_API_KEY=<from your secret store> \
-  ./bin/starling-lite --mode=readonly --transport=stdio --registry=mcp/tools/registry.json
-```
-
-Env reference: [`mcp/starling-lite/README.md`](mcp/starling-lite/README.md). HF publishing drafts and status
-(issue #19): [`docs/huggingface/`](docs/huggingface/README.md).
-
----
-
-## CI
-
-GitHub Actions (`.github/workflows/check.yml`) on every push/PR — forks get green CI without org secrets; see [`docs/CI.md`](docs/CI.md) for runners, DCO, Scorecard and CodeQL:
-
-1. Submodule status + MCP registry validation  
-2. Build **SteadyHelm** + **Starling Lite**, `tools/list` + `scan_manifest` smoke  
-3. **Reflexion agent** against HTTP MCP  
+- [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/cncf/CONTRIBUTING.md](docs/cncf/CONTRIBUTING.md)
+- Developer Certificate of Origin: `git commit -s` on every commit
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Security reports: [SECURITY.md](SECURITY.md)
 
 ```bash
-# local parity
+./scripts/install-hooks.sh
 make registry && make starling-lite && make test-mcp
+make provider-manifests
 ```
+
+Hooks in [`.githooks/`](.githooks/) enforce Conventional Commits and clean submodule pins.
+
+## Licence
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+Copyright 2026 Warblecloud, LLC.
+
+Submodules carry their own LICENSE files, also Apache-2.0 for Thornward, Fenward, and the Starling release channel.
+
+## Governance
+
+- [GOVERNANCE.md](GOVERNANCE.md) and [docs/GOVERNANCE.md](docs/GOVERNANCE.md) — stewardship of this repository and the commercial product
+- [docs/cncf/PROJECT_GOVERNANCE.md](docs/cncf/PROJECT_GOVERNANCE.md) — project governance
+- [MAINTAINERS.md](MAINTAINERS.md) — maintainers
+- [CONTRIBUTORS.md](CONTRIBUTORS.md) — lead maintainer and contributors
+- [docs/cncf/](docs/cncf/) — application draft, checklist, security, adopters
+
+Warblecloud, LLC stewards this repository. Those documents describe intent and process. They do not by themselves change who holds the copyright.
 
 ## Docs
 
 | Doc | Description |
 |-----|-------------|
-| [`docs/BRAND.md`](docs/BRAND.md) | Flock brand map (Heron Ops, ShrikeOps, Starling) |
-| [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md) | Warble / CNCF path / Frakma-X LF wing |
-| [`docs/cncf/`](docs/cncf/) | **CNCF Sandbox application draft + CoC/SECURITY** |
-| [`docs/cncf/SANDBOX_CHECKLIST.md`](docs/cncf/SANDBOX_CHECKLIST.md) | **CNCF Sandbox readiness checklist** · [CNCF landscape](https://landscape.cncf.io/) |
-| [`docs/CI.md`](docs/CI.md) · [`docs/RELEASING.md`](docs/RELEASING.md) · [`docs/LABELS.md`](docs/LABELS.md) | CI/forks, release process, label taxonomy · [`CHANGELOG.md`](CHANGELOG.md) |
-| [`docs/STARLING_EX_CE.md`](docs/STARLING_EX_CE.md) | Starling EX Community + CNCF donation plan |
-| [`docs/HERON_OPS_RENAME.md`](docs/HERON_OPS_RENAME.md) | SteadyHelm → Heron Ops checklist |
-| [`docs/FENWARD_THORNWARD_RENAME.md`](docs/FENWARD_THORNWARD_RENAME.md) | Heron Ops → Fenward, ShrikeOps → Thornward |
-| [`docs/architecture.md`](docs/architecture.md) | Technical stack, OSS vs SaaS |
-| [`docs/MAINTAINING.md`](docs/MAINTAINING.md) | Submodules, remotes, hooks, release pins |
+| [`docs/architecture.md`](docs/architecture.md) | Stack, and what stays commercial |
 | [`docs/safety.md`](docs/safety.md) | RBAC, write gates, audit |
-| [`docs/huggingface/`](docs/huggingface/README.md) | Avirka on Hugging Face: draft model card, contributing guide, licence questions, status (not published yet) |
-| [`docs/sandbox.md`](docs/sandbox.md) | Per-project sandbox namespace (`charts/project-sandbox`, `sandbox_project` tool) |
-| [`docs/gke-pdb-unpermissive-2026-07.md`](docs/gke-pdb-unpermissive-2026-07.md) | GKE Active Assist PDB fix on `warble-cluster` |
-| [`mcp/README.md`](mcp/README.md) | Tool layout + client setup |
-| [`mcp/PROTOCOL.md`](mcp/PROTOCOL.md) | MCP JSON-RPC conventions for this flock |
-| [`starling/INSTRUCTIONS.md`](starling/INSTRUCTIONS.md) | Product Starling setup (verify tools live) |
-| [`heron-ops/README.md`](heron-ops/README.md) | Heron Ops (cluster MCP) tools & deploy |
-| [`charts/starling-ex-ce/`](charts/starling-ex-ce/) | Starling EX CE Helm chart |
-| [warbleoss.org](https://warbleoss.org) | Community home + Try MCP |
-| [`shrikeops/README.md`](shrikeops/README.md) | Scanner install & API |
-
----
+| [`docs/sandbox.md`](docs/sandbox.md) | Per-project sandbox |
+| [`docs/STARLING_EX_CE.md`](docs/STARLING_EX_CE.md) | Community edition scope |
+| [`docs/BRAND.md`](docs/BRAND.md) | Thornward, Fenward, Starling names |
+| [`docs/CI.md`](docs/CI.md) | GitHub Actions, DCO, Scorecard |
+| [`deploy/providers/README.md`](deploy/providers/README.md) | GKE and AKS selection |
+| [`charts/starling-ex-ce/`](charts/starling-ex-ce/) | Community Helm chart |
+| [`mcp/README.md`](mcp/README.md) | Tool layout and client setup |
 
 ## Community
 
 - Working groups: [agents](https://github.com/warbletech/community/tree/main/working-groups/agents), [k8s](https://github.com/warbletech/community/tree/main/working-groups/k8s)
-- Discord · Office Hours — see [warbletech/community](https://github.com/warbletech/community)
+- [warbletech/community](https://github.com/warbletech/community)
 - Product site: [warblecloud.com](https://warblecloud.com)
-
-## Funding
-
-**No funding campaign is live yet.** There is no GitHub Sponsors page, Open
-Collective page or LFX Crowdfunding project for this project today.
-
-The plan is to use [LFX Crowdfunding](https://crowdfunding.linuxfoundation.org/)
-(no platform fee; the Linux Foundation holds and disburses funds) once the
-project has a public maintainer group and a written spending policy. Funds
-would not be for commercial Warble products. Until then, the most useful help is
-code, reviews, docs, adopters and maintainers: see
-[docs/cncf/CONTRIBUTING.md](docs/cncf/CONTRIBUTING.md) and
-[ROADMAP.md](ROADMAP.md). [.github/FUNDING.yml](.github/FUNDING.yml) is a
-commented placeholder, so no Sponsor button appears until a real page exists.
-
----
-
-## License
-
-- **Umbrella docs & schemas** in this repo: Apache-2.0 (unless noted).
-- **Submodules:** each carries its own LICENSE (Apache-2.0 for ShrikeOps / SteadyHelm / Starling release).
-
-© WarbleCloud, LLC.

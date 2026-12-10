@@ -65,7 +65,7 @@ How Warble’s commercial products, open-source flock, and foundation wings rela
 
 **Portfolio open order + LFX crowdfunding path:** monorepo `OSS_PORTFOLIO_ALIGNMENT.md` (warble-opensource workspace).
 
-Until donation completes, **WarbleCloud, LLC** remains copyright holder and steward; language on sites must say **“planning foundation donation”**, not “CNCF project”.
+Until donation completes, **Warblecloud, LLC** remains copyright holder and steward; language on sites must say **“planning foundation donation”**, not “CNCF project”.
 
 ## Frakma-X → Linux Foundation wing
 

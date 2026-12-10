@@ -16,8 +16,8 @@ dist/
 node_modules/
 .DS_Store
 
-# Agent traces (local)
-agents/reflexion/traces/
+# Agent traces (local). examples/reflexion is the optional demo.
+examples/reflexion/traces/
 
 
 # IDE
@@ -33,6 +33,6 @@ shrikeops/scanner/shrikeops
 .pre-commit-local/
 bin/
 
-# Railway force-redeploy stamps
-deploy/railway/.deploy-stamp
+# Optional PaaS force-redeploy stamps
+deploy/optional/railway/.deploy-stamp
 __pycache__/

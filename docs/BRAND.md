@@ -15,7 +15,7 @@ Open-source birds of Kubernetes ops. Commercial Starling Cloud remains under War
 | **Starling EX** | Starling | Full agent-facing K8s ops product | private `warble-core` + public release channel | SaaS / Enterprise |
 | **Starling EX Community** | Starling | Self-host CE flock (Lite + Heron + Shrike); **CNCF donation planned** | `charts/starling-ex-ce` + **warbleoss.org** | **Chart + site; CNCF path** |
 | **Frakma-X** | — | **Linux Foundation wing** for open FRAKMA / platform work | *forming* | LF program (planned) |
-| **Reflexion** | — | Actor/critic agent loop over MCP tools | `agents/reflexion` | Scaffold |
+| **Reflexion** | — | Actor/critic agent loop over MCP tools | `examples/reflexion` | Scaffold |
 | **Warble Flock umbrella** | Flock | Submodules, MCP tool registry, CI, brand | `warbletech/warble-army` | Live |
 
 ### Bird metaphor (keep it consistent)

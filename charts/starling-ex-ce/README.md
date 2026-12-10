@@ -66,10 +66,24 @@ kubectl -n warble-army port-forward svc/starling-ex-ce 8822:8822
 curl -sS http://127.0.0.1:8822/health
 ```
 
+## Provider (GKE or AKS)
+
+GCP (Google Kubernetes Engine) is the default. Azure (Azure Kubernetes Service) is a values file. Details: [`deploy/providers/README.md`](../../deploy/providers/README.md).
+
+```bash
+helm template starling-ex-ce . --set image.tag=<published-git-sha> -f values-gcp.yaml
+helm template starling-ex-ce . --set image.tag=<published-git-sha> -f values-azure.yaml
+```
+
+`values-gcp.yaml` selects GKE: NEG annotation `cloud.google.com/neg`, storage class `premium-rwo`, Workload Identity annotation `iam.gke.io/gcp-service-account` when enabled. `values-azure.yaml` selects AKS: Azure load-balancer annotations, storage class `managed-csi`, Workload Identity annotation `azure.workload.identity/client-id` when enabled. The chart image stays on GHCR unless you override `image.repository` with Google Artifact Registry or Azure Container Registry. Ingress class stays `nginx` on both.
+
+`CE_PROVIDER=azure ./scripts/install.sh helm-template` from the repo root passes the AKS values file. The default is `gcp`.
+
 ## Values
 
 | Key | Default | Description |
 |-----|---------|-------------|
+| `provider` | `gcp` | `gcp` (GKE) or `azure` (AKS). See `values-gcp.yaml` and `values-azure.yaml`. |
 | `mode` | `readonly` | MCP mode |
 | `image.repository` | `ghcr.io/warbletech/warble-army/starling-lite` | Chart image. Not anonymously verified. |
 | `image.tag` | empty | Required. Full git SHA already pushed by the image workflow. |
@@ -109,6 +123,6 @@ helm upgrade --install starling-ex-ce ./charts/starling-ex-ce \
   -f ingress-auth.yaml
 ```
 
-nginx applies `auth-url` to every path on that Ingress, including `/lite/health`. In-cluster probes use the Service, not the Ingress. Do not apply this to a live host until the auth service answers. The Railway demo at https://mcp.warbleoss.org is a different front door and is unchanged by this chart.
+nginx applies `auth-url` to every path on that Ingress, including `/lite/health`. In-cluster probes use the Service, not the Ingress. Do not apply this to a live host until the auth service answers. The public demo at https://mcp.warbleoss.org is a different front door and is unchanged by this chart.
 
 See [warbleoss.org](https://warbleoss.org) and [STARLING_EX_CE.md](../../docs/STARLING_EX_CE.md).

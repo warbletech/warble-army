@@ -1,0 +1,13 @@
+# AKS Azure Disk. managed-csi is the in-tree replacement StorageClass on AKS.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agentgateway-data
+  namespace: warblecloud-ai
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: managed-csi
+  resources:
+    requests:
+      storage: 1Gi

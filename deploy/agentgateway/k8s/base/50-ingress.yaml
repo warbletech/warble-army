@@ -48,7 +48,7 @@ metadata:
     warblecloud.com/docs: https://github.com/warbletech/warble-army/tree/main/deploy/agentgateway
 
     # Forward auth. nginx calls oauth2-proxy before the MCP backend.
-    # Do not apply this file until deploy/agentgateway/k8s/51-oauth2-proxy.yaml
+    # Do not apply this file until deploy/agentgateway/k8s/base/51-oauth2-proxy.yaml
     # is Ready. Until then every /lite request fails closed.
     nginx.ingress.kubernetes.io/auth-url: "http://oauth2-proxy.warblecloud-ai.svc.cluster.local/oauth2/auth"
     nginx.ingress.kubernetes.io/auth-signin: "https://starling-ex.frakma.io/oauth2/start?rd=$escaped_request_uri"

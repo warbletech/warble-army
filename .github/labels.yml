@@ -4,10 +4,10 @@
 # area/*
 - {name: area/mcp,         color: "1d76db", description: "mcp/ — Starling Lite server and tool registry"}
 - {name: area/charts,      color: "1d76db", description: "charts/ — Helm charts (starling-ex-ce, project-sandbox)"}
-- {name: area/agents,      color: "1d76db", description: "agents/ — Reflexion and other agent loops"}
+- {name: area/agents,      color: "1d76db", description: "examples/reflexion — optional agent loops"}
 - {name: area/submodules,  color: "1d76db", description: "Submodule gitlinks (heron-ops, shrikeops, starling, shrikeops-demo)"}
 - {name: area/ci,          color: "1d76db", description: "GitHub Actions, build, release tooling"}
-- {name: area/deploy,      color: "1d76db", description: "deploy/ — Railway, Agent Gateway, k8s manifests"}
+- {name: area/deploy,      color: "1d76db", description: "deploy/ — GKE and AKS manifests, Agent Gateway, optional PaaS"}
 - {name: area/docs,        color: "1d76db", description: "Documentation, README, CNCF docs"}
 - {name: area/security,    color: "1d76db", description: "Safety gates, RBAC, supply chain"}
 # kind/*

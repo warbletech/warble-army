@@ -1,0 +1,20 @@
+# Azure Kubernetes Service (AKS).
+# Registry: Azure Container Registry (ACR). Replace example.azurecr.io with the
+# registry name before applying (see deploy/providers/azure/build.sh).
+# Optional add-ons live under components/ and are rendered by
+# overlays/azure-with-addons.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+labels:
+  - pairs:
+      warblecloud.com/provider: azure
+      warblecloud.com/platform: aks
+    includeSelectors: false
+patches:
+  - path: service-lb.yaml
+images:
+  - name: starling-lite
+    newName: example.azurecr.io/warble/starling-lite
+    newTag: 6c6505f

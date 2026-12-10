@@ -18,11 +18,17 @@ Agents in the flock (Scout → Auditor → Healer → Critic → Apply, see [arc
 **Helm** (`charts/project-sandbox`):
 
 ```bash
-helm install sbx-payments charts/project-sandbox --set project=payments
+# GKE (default). AKS: -f charts/project-sandbox/values-azure.yaml
+helm install sbx-payments charts/project-sandbox \
+  --set project=payments \
+  -f charts/project-sandbox/values-gcp.yaml
 # with a task:
 helm install sbx-payments charts/project-sandbox -f charts/project-sandbox/ci-values.yaml --set project=payments
-make sandbox-template PROJECT=payments   # render only
+make sandbox-template PROJECT=payments              # GKE
+PROVIDER=azure make sandbox-template PROJECT=payments
 ```
+
+The namespace is annotated with `warblecloud.com/provider` (`gcp` or `azure`) and the provider storage class (`premium-rwo` on GKE, `managed-csi` on AKS). The quota still sets `persistentvolumeclaims: "0"`, so the chart does not create a disk.
 
 **MCP** (Starling Lite tool `sandbox_project`, readonly): returns the same manifests as dry-run YAML so an agent or a human can review them and then `kubectl apply --dry-run=server` them. Starling Lite never applies them itself, in line with [safety.md](safety.md).
 
@@ -32,7 +38,7 @@ make sandbox-template PROJECT=payments   # render only
 
 ## Limits of this first pass
 - Namespace + PSA is not a VM boundary. For untrusted code, add a sandboxed RuntimeClass (gVisor/Kata) as a follow-up.
-- NetworkPolicy needs a CNI that enforces it (Calico, Cilium, GKE Dataplane V2).
+- NetworkPolicy needs a CNI that enforces it (Calico, Cilium, GKE Dataplane V2, AKS Azure CNI or Cilium).
 - Getting source into `/work` (an init container with a read-only git clone, or an OCI artifact) is a follow-up.
 - Wiring `apply_remediation` / eval-gated remediation (#18) to execute inside a sandbox is a follow-up.
 

@@ -2,7 +2,7 @@
 # Build the read-only kubeconfig for the public Starling Lite demo
 # (warble-marketing#80) from the starling-lite-demo ServiceAccount in rbac.yaml.
 #
-#   deploy/demo-cluster/make-kubeconfig.sh --context <demo-cluster-context> [--out FILE]
+#   deploy/optional/demo-cluster/make-kubeconfig.sh --context <demo-cluster-context> [--out FILE]
 #
 # Reads the cluster (read-only kubectl calls), verifies the token's permissions
 # with `kubectl auth can-i`, and writes a kubeconfig file (mode 0600). It does

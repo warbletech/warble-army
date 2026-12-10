@@ -39,7 +39,7 @@ make agentgateway-bin   # downloads linux/amd64 binary if missing
 
 # 4. Point clients at http://127.0.0.1:3000/mcp
 #    or run the Reflexion agent:
-python3 agents/reflexion/run.py --mcp http://127.0.0.1:3000/mcp \
+python3 examples/reflexion/run.py --mcp http://127.0.0.1:3000/mcp \
   --path shrikeops-demo/k8s/bad/root-container.yaml
 ```
 
@@ -52,20 +52,23 @@ export PATH="$PWD/bin:$PATH"
 
 ## Kubernetes (`warblecloud-ai`)
 
+GCP (GKE) is the default. Azure (AKS) is `PROVIDER=azure`. Provider notes: [`../providers/README.md`](../providers/README.md).
+
 ```bash
-# Build & push Starling Lite image (Artifact Registry)
+# Build and push. Default registry is Google Artifact Registry (GAR).
+# AKS / Azure Container Registry: PROVIDER=azure ACR=myregistry ./deploy/providers/azure/build.sh
 export REGISTRY=us-central1-docker.pkg.dev/warble-tech/warble
 make agentgateway-image
 
-# Apply the in-cluster gateway only. 50-ingress.yaml and 51-oauth2-proxy.yaml
-# are not in this command. They change https://starling-ex.frakma.io/lite and
-# must wait until the oauth2-proxy Secret exists and that Deployment is Ready.
-kubectl apply \
-  -f deploy/agentgateway/k8s/00-namespace.yaml \
-  -f deploy/agentgateway/k8s/10-configmap.yaml \
-  -f deploy/agentgateway/k8s/20-rbac.yaml \
-  -f deploy/agentgateway/k8s/30-deployment.yaml \
-  -f deploy/agentgateway/k8s/40-service.yaml
+# Apply the selected overlay (gcp includes the GKE NEG annotation and GAR image).
+# Ingress and oauth2-proxy are in the overlay. On a live host, wait until the
+# oauth2-proxy Secret exists and that Deployment is Ready before relying on /lite.
+make agentgateway-apply                  # GKE
+PROVIDER=azure make agentgateway-apply   # AKS
+
+# Or render without applying:
+kubectl kustomize deploy/agentgateway/k8s/overlays/gcp
+kubectl kustomize deploy/agentgateway/k8s/overlays/azure
 
 # Wait
 kubectl -n warblecloud-ai rollout status deploy/agentgateway
@@ -85,13 +88,13 @@ kubectl -n warblecloud-ai port-forward svc/agentgateway 3000:3000
 | https://starling-ex.frakma.io/ | Marketing site (unchanged) |
 | https://starling-ex.frakma.io/api | License API (unchanged) |
 
-**Always-on alternative (no GKE):** deploy Starling Lite to Railway / Fly / Render so the public MCP stays up when cloud infra is down or rebuilt — see [`deploy/railway/README.md`](../railway/README.md).
+An optional PaaS image (not a GKE or AKS install) lives at [`deploy/optional/railway/`](../optional/railway/README.md).
 
 In-cluster federation still uses **Agent Gateway** (`svc/agentgateway`). The public `/lite` path hits Starling Lite directly so clients get simple MCP JSON-RPC without streamable-HTTP session friction.
 
-Ingress: `deploy/agentgateway/k8s/50-ingress.yaml` (namespace `warblecloud-ai`).
+Ingress: `deploy/agentgateway/k8s/base/50-ingress.yaml` (namespace `warblecloud-ai`), rendered by the provider overlay.
 
-`/lite` requires oauth2-proxy (`k8s/51-oauth2-proxy.yaml`). nginx `auth-url` runs before the MCP backend. The proxy Ingress is only `/oauth2`, so the sign-in redirect is not itself behind the MCP auth check. Apply the proxy and wait until it is Ready before applying `50-ingress.yaml`. Applying the MCP Ingress first fails closed: unauthenticated calls do not reach Starling Lite, and authenticated calls fail until the proxy is up. The OIDC client secret stays in the `oauth2-proxy` Secret and is not in this repo. https://mcp.warbleoss.org is the Railway front door and is not this Ingress.
+`/lite` requires oauth2-proxy (`k8s/base/51-oauth2-proxy.yaml`). nginx `auth-url` runs before the MCP backend. The proxy Ingress is only `/oauth2`, so the sign-in redirect is not itself behind the MCP auth check. Apply the proxy and wait until it is Ready before relying on `50-ingress.yaml`. Applying the MCP Ingress first fails closed: unauthenticated calls do not reach Starling Lite, and authenticated calls fail until the proxy is up. The OIDC client secret stays in the `oauth2-proxy` Secret and is not in this repo. https://mcp.warbleoss.org is the public demo and is not this Ingress.
 
 ```json
 {
@@ -124,7 +127,9 @@ Ingress: `deploy/agentgateway/k8s/50-ingress.yaml` (namespace `warblecloud-ai`).
 | `config.local.yaml` | Laptop: HTTP → `127.0.0.1:8822` |
 | `config.stdio.yaml` | Laptop: gateway spawns `starling-lite` |
 | `config.k8s.yaml` | Reference; live config is in ConfigMap |
-| `k8s/*` | Deploy to GKE `warblecloud-ai` |
+| `k8s/base/` | Provider-neutral manifests |
+| `k8s/overlays/gcp/` | GKE overlay (default): GAR image, NEG annotation |
+| `k8s/overlays/azure/` | AKS overlay: ACR image, Azure load-balancer annotations |
 
 ## Relation to `warble-labs/agentgateway.yaml`
 

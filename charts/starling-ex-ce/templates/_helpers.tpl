@@ -29,6 +29,19 @@ app.kubernetes.io/name: {{ include "starling-ex-ce.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
+{{- define "starling-ex-ce.providerName" -}}
+{{- if not (has .Values.provider (list "gcp" "azure")) -}}
+{{- fail (printf "provider must be gcp (GKE) or azure (AKS), got %q" .Values.provider) -}}
+{{- end -}}
+{{- .Values.provider -}}
+{{- end -}}
+
+{{- define "starling-ex-ce.providerIdentity" -}}
+warblecloud.com/provider: {{ include "starling-ex-ce.providerName" . | quote }}
+warblecloud.com/platform: {{ (index .Values.providers (include "starling-ex-ce.providerName" .)).platform | quote }}
+warblecloud.com/default-storage-class: {{ (index .Values.providers (include "starling-ex-ce.providerName" .)).storageClass | quote }}
+{{- end -}}
+
 {{- define "starling-ex-ce.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create }}
 {{- default (include "starling-ex-ce.fullname" .) .Values.serviceAccount.name }}

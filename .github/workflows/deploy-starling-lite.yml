@@ -1,7 +1,7 @@
 name: deploy-starling-lite
 
 # CD for the public Starling Lite MCP (https://mcp.warbleoss.org) on Railway.
-#  - pull_request touching the service: build deploy/railway/Dockerfile and smoke the container.
+#  - pull_request touching the service: build deploy/optional/railway/Dockerfile and smoke the container.
 #  - push to main touching the service (same paths as railway.toml watchPatterns) or a manual
 #    run: the same checks, then `railway up` to production, then a production smoke test that
 #    waits for /health to report this commit, checks tools/list, and requires scan_manifest to
@@ -24,7 +24,7 @@ on:
       - "shrikeops"
       - "shrikeops/**"
       - "mcp/tools/**"
-      - "deploy/railway/**"
+      - "deploy/optional/railway/**"
       - "railway.toml"
       - "scripts/ci/starling-lite-smoke.py"
       - ".github/workflows/deploy-starling-lite.yml"
@@ -36,12 +36,12 @@ on:
       - "shrikeops"
       - "shrikeops/**"
       - "mcp/tools/**"
-      - "deploy/railway/**"
+      - "deploy/optional/railway/**"
       - "railway.toml"
       - "scripts/ci/starling-lite-smoke.py"
       - ".github/workflows/deploy-starling-lite.yml"
       # PR-only: the demo-cluster manifests are tested below but never deployed from here.
-      - "deploy/demo-cluster/**"
+      - "deploy/optional/demo-cluster/**"
   workflow_dispatch:
 
 permissions:
@@ -63,10 +63,10 @@ jobs:
           token: ${{ vars.CI_USE_PAT == 'true' && secrets.WARBLE_CI_PAT || github.token }}
 
       - name: Stamp revision
-        run: echo "${GITHUB_SHA}" > deploy/railway/REVISION
+        run: echo "${GITHUB_SHA}" > deploy/optional/railway/REVISION
 
-      - name: Build deploy/railway/Dockerfile
-        run: docker build -f deploy/railway/Dockerfile -t starling-lite:ci .
+      - name: Build deploy/optional/railway/Dockerfile
+        run: docker build -f deploy/optional/railway/Dockerfile -t starling-lite:ci .
 
       - name: Smoke the container
         # No kubeconfig, like the public demo today: scan-only, cluster tools not listed.
@@ -84,7 +84,7 @@ jobs:
             echo "$out" | python3 -c 'import json,sys; r=json.load(sys.stdin)["result"]; assert r.get("isError"), r; print("refused:", r["content"][0]["text"][:120])'
           done
 
-      # warble-marketing#80: the read-only identity in deploy/demo-cluster against a
+      # warble-marketing#80: the read-only identity in deploy/optional/demo-cluster against a
       # throwaway kind cluster, then the same image with KUBECONFIG_B64 must answer
       # cluster_summary. Nothing here touches a real cluster or Railway.
       - name: Create kind cluster
@@ -92,20 +92,20 @@ jobs:
         with:
           cluster_name: starling-demo
 
-      - name: Apply deploy/demo-cluster/rbac.yaml and build the read-only kubeconfig
+      - name: Apply deploy/optional/demo-cluster/rbac.yaml and build the read-only kubeconfig
         run: |
           set -euo pipefail
-          shellcheck deploy/demo-cluster/make-kubeconfig.sh
+          shellcheck deploy/optional/demo-cluster/make-kubeconfig.sh
           # The shrikeops-demo samples create these namespaces; empty ones are enough here.
           for ns in demo broken-config broken-readiness broken-scheduling broken-hpa; do
             kubectl create namespace "$ns"
           done
-          kubectl apply -f deploy/demo-cluster/rbac.yaml
+          kubectl apply -f deploy/optional/demo-cluster/rbac.yaml
           for _ in $(seq 30); do
             [ -n "$(kubectl -n starling-demo-reader get secret starling-lite-demo-token -o jsonpath='{.data.token}')" ] && break
             sleep 2
           done
-          deploy/demo-cluster/make-kubeconfig.sh --context kind-starling-demo --out "${RUNNER_TEMP}/demo.kubeconfig"
+          deploy/optional/demo-cluster/make-kubeconfig.sh --context kind-starling-demo --out "${RUNNER_TEMP}/demo.kubeconfig"
 
       - name: Smoke the container with the demo cluster attached
         run: |
@@ -170,11 +170,11 @@ jobs:
           railway --version
 
       - name: Stamp revision
-        run: echo "${GITHUB_SHA}" > deploy/railway/REVISION
+        run: echo "${GITHUB_SHA}" > deploy/optional/railway/REVISION
 
       - name: railway up
         # Project token => project + environment are implied; builds with railway.toml
-        # (deploy/railway/Dockerfile). --ci streams build logs and fails if the build fails.
+        # (deploy/optional/railway/Dockerfile). --ci streams build logs and fails if the build fails.
         run: railway up --ci --service "${RAILWAY_SERVICE}" --message "starling-lite ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
 
       - name: Smoke test production

@@ -1,6 +1,8 @@
-# Always-on Starling Lite (Railway / Fly / Render)
+# Optional PaaS image (Railway / Fly / Render)
 
-Run the **public OSS MCP ops server** on a PaaS so it stays up **independent of GKE / FRAKMA / any single cloud cluster**.
+This path is **optional**. It is not the documented cluster install. GKE and AKS are the supported providers: see [`../../providers/README.md`](../../providers/README.md).
+
+The Dockerfile here builds a public MCP process that can run on a PaaS when you are not deploying into a cluster.
 
 ```text
   Cursor / Claude / curl
@@ -13,8 +15,7 @@ Run the **public OSS MCP ops server** on a PaaS so it stays up **independent of 
       └── cluster_*        (optional; needs KUBECONFIG_B64)
 ```
 
-Today’s GKE demo (`starling-ex.frakma.io/lite/mcp`) can stay as primary or become secondary.  
-**PaaS is the “keep-alive” path** when your cloud project is paused, billed, or rebuilt.
+The GKE demo at `starling-ex.frakma.io/lite/mcp` and an AKS install of the same chart are the cluster paths. This image does not replace them.
 
 ---
 
@@ -43,7 +44,7 @@ Cluster tools always depend on *some* Kubernetes API (yours or a small free-tier
 3. Settings:
    - **Root Directory:** repository root
    - **Builder:** Dockerfile
-   - **Dockerfile path:** `deploy/railway/Dockerfile`
+   - **Dockerfile path:** `deploy/optional/railway/Dockerfile`
 4. Variables (service):
 
    | Name | Value |
@@ -76,19 +77,19 @@ npm i -g @railway/cli   # or: brew install railway
 railway login
 cd /path/to/warble-army
 railway init             # link project
-railway up               # uses deploy/railway/railway.toml if present at root
+railway up               # uses deploy/optional/railway/railway.toml if present at root
 # or:
-railway up --dockerfile deploy/railway/Dockerfile
+railway up --dockerfile deploy/optional/railway/Dockerfile
 railway domain
 ```
 
-Copy `deploy/railway/railway.toml` to repo root if your Railway project expects root-level config, **or** set Dockerfile path in the dashboard (recommended).
+Copy `deploy/optional/railway/railway.toml` to repo root if your Railway project expects root-level config, **or** set Dockerfile path in the dashboard (recommended).
 
 ### Optional: live cluster tools
 
 **Do not** put production cluster admin kubeconfigs on a public demo.
 
-Use the read-only identity in [`deploy/demo-cluster/`](../demo-cluster/README.md)
+Use the read-only identity in [`deploy/optional/demo-cluster/`](../demo-cluster/README.md)
 (dedicated demo cluster, `get/list/watch` only, no secrets) and its
 `make-kubeconfig.sh`, then:
 
@@ -104,13 +105,13 @@ read the kubeconfig written under `/tmp`.
 
 ## Continuous deployment (GitHub Actions)
 
-[`.github/workflows/deploy-starling-lite.yml`](../../.github/workflows/deploy-starling-lite.yml)
+[`.github/workflows/deploy-starling-lite.yml`](../../../.github/workflows/deploy-starling-lite.yml)
 deploys this service whenever a push to `main` touches the paths in the root `railway.toml`
 watch list (including submodule bumps of `heron-ops` / `shrikeops`), or on a manual run.
 
-1. **image** (also on PRs): stamps `deploy/railway/REVISION` with the commit, builds
-   `deploy/railway/Dockerfile`, runs the container, and runs
-   [`scripts/ci/starling-lite-smoke.py`](../../scripts/ci/starling-lite-smoke.py).
+1. **image** (also on PRs): stamps `deploy/optional/railway/REVISION` with the commit, builds
+   `deploy/optional/railway/Dockerfile`, runs the container, and runs
+   [`scripts/ci/starling-lite-smoke.py`](../../../scripts/ci/starling-lite-smoke.py).
 2. **deploy** (`production` environment, one at a time): runs
    `railway up --ci --service $RAILWAY_SERVICE`.
 3. **smoke**: waits until `https://mcp.warbleoss.org/health` reports `"revision": "<sha>"`.
@@ -135,13 +136,13 @@ Otherwise every push deploys twice.
 ## Fly.io alternative
 
 ```bash
-# flyctl launch --dockerfile deploy/railway/Dockerfile --no-deploy
+# flyctl launch --dockerfile deploy/optional/railway/Dockerfile --no-deploy
 # fly.toml:
 #   [http_service]
 #     internal_port = 8080
 #     auto_stop_machines = false
 #     min_machines_running = 1
-fly deploy --dockerfile deploy/railway/Dockerfile
+fly deploy --dockerfile deploy/optional/railway/Dockerfile
 ```
 
 `min_machines_running = 1` + `auto_stop_machines = false` ≈ always-on.
@@ -149,7 +150,7 @@ fly deploy --dockerfile deploy/railway/Dockerfile
 ## Render alternative
 
 - New **Web Service** → Docker
-- Dockerfile path: `deploy/railway/Dockerfile`
+- Dockerfile path: `deploy/optional/railway/Dockerfile`
 - Health check: `/health`
 - Instance: paid “always on” (free tier spins down)
 
@@ -204,7 +205,7 @@ Cloudflare needs `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ZONE_ID` (or gcloud secret
 
 ```bash
 # from warble-army root
-docker build -f deploy/railway/Dockerfile -t starling-lite:local .
+docker build -f deploy/optional/railway/Dockerfile -t starling-lite:local .
 docker run --rm -p 8080:8080 -e PORT=8080 starling-lite:local
 
 curl -s localhost:8080/health
@@ -224,24 +225,20 @@ curl -s localhost:8080/health
 | `STARLING_NAMESPACE` | empty | Restrict cluster tools |
 | `STARLING_ALLOW_NAMESPACES` | empty | Write allowlist |
 | `KUBECONFIG` | empty | Path inside container |
-| `KUBECONFIG_B64` | empty | Base64 kubeconfig for optional cluster tools (see `deploy/demo-cluster/`) |
+| `KUBECONFIG_B64` | empty | Base64 kubeconfig for optional cluster tools (see `deploy/optional/demo-cluster/`) |
 | `STARLING_SCAN_ROOT` / `STARLING_CHART_ROOT` | `/srv/scan` (empty) in image | Directory `path=` / `chart_path=` arguments must resolve inside |
 
 ---
 
-## Architecture choice
+## Where this fits
 
 | Host | Use when |
 |------|----------|
-| **Railway / Fly / Render** | Public always-on MCP demo; OSS marketing; independent of GKE |
-| **GKE + Ingress** (`deploy/agentgateway/k8s`) | In-cluster Agent Gateway, FRAKMA co-location, private mesh |
-| **Both** | Railway primary for docs; GKE secondary for dogfood |
+| **GKE** (`deploy/agentgateway/k8s/overlays/gcp`) | Default cluster path. Google Artifact Registry, NEG annotation. |
+| **AKS** (`deploy/agentgateway/k8s/overlays/azure`) | Azure cluster path. Azure Container Registry, Azure load-balancer annotations. |
+| **This PaaS image** | Optional process host when you are not deploying into GKE or AKS. |
 
-Recommended for warbleoss.org:
-
-1. Deploy Railway **scan-only** public MCP.  
-2. Point landing “Try MCP” at Railway URL (or keep GKE until Railway is live).  
-3. Keep GKE for internal FRAKMA demos with real cluster tools.
+Cluster installs are documented in the repository README. This directory stays available so the existing image build and workflow keep working.
 
 ---
 
@@ -255,6 +252,6 @@ Recommended for warbleoss.org:
 
 ## Related
 
-- [deploy/agentgateway/README.md](../agentgateway/README.md) — GKE path  
-- [mcp/starling-lite/README.md](../../mcp/starling-lite/README.md) — binary flags  
-- [docs/STARLING_EX_CE.md](../../docs/STARLING_EX_CE.md) — CE product scope  
+- [deploy/agentgateway/README.md](../../agentgateway/README.md) — GKE and AKS path
+- [mcp/starling-lite/README.md](../../../mcp/starling-lite/README.md) — binary flags
+- [docs/STARLING_EX_CE.md](../../../docs/STARLING_EX_CE.md) — CE product scope  

@@ -1,0 +1,10 @@
+# Renders the AKS overlay plus optional workload identity, node selector,
+# and persistence. Not the default apply path.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../azure
+components:
+  - ../azure/components/workload-identity
+  - ../azure/components/node-selector
+  - ../azure/components/persistence

@@ -1,12 +1,21 @@
 .PHONY: help hooks submodules status registry starling-lite fenward heron-ops steadyhelm test-mcp agent-demo \
 	agentgateway-bin agentgateway-local agentgateway-image agentgateway-apply \
 	railway-image railway-run ce-up ce-preview ce-docker ce-helm-template ce-down ce-smoke ce-status \
-	ops-smoke ops-deploy sandbox-test sandbox-template clean
+	ops-smoke ops-deploy sandbox-test sandbox-template provider-manifests clean
 
 ROOT := $(abspath .)
 BIN  := $(ROOT)/bin
 AGW_VERSION ?= v1.4.0-beta.1
+# gcp (GKE, Google Artifact Registry) is the default. azure selects AKS / ACR.
+PROVIDER ?= gcp
+ifeq ($(filter $(PROVIDER),gcp azure),)
+$(error PROVIDER must be gcp (GKE) or azure (AKS))
+endif
+ifeq ($(PROVIDER),azure)
+REGISTRY ?= example.azurecr.io/warble
+else
 REGISTRY ?= us-central1-docker.pkg.dev/warble-tech/warble
+endif
 RAILWAY_IMAGE ?= starling-lite:railway
 CE_PORT ?= 8822
 
@@ -22,10 +31,11 @@ help:
 	@echo "  make agent-demo         HTTP MCP + reflexion on bad manifest"
 	@echo "  make agentgateway-bin   download agentgateway $(AGW_VERSION)"
 	@echo "  make agentgateway-local starling-lite HTTP + agentgateway front door"
-	@echo "  make agentgateway-image build/push starling-lite container"
-	@echo "  make agentgateway-apply kubectl apply deploy/agentgateway/k8s"
-	@echo "  make railway-image      docker build always-on PaaS image (Railway/Fly)"
-	@echo "  make railway-run        run PaaS image locally on :8080"
+	@echo "  make agentgateway-image build/push starling-lite (REGISTRY, PROVIDER=gcp|azure)"
+	@echo "  make agentgateway-apply kubectl apply -k overlays/\$$PROVIDER (default gcp / GKE)"
+	@echo "  make provider-manifests render GKE and AKS helm + kustomize"
+	@echo "  make railway-image      optional PaaS image (not the GKE/AKS path)"
+	@echo "  make railway-run        run the optional PaaS image locally on :8080"
 	@echo "  make ce-preview         CE dry-run: helm template + docs (no cluster write)"
 	@echo "  make ce-up              CE local preview (build + MCP on :$(CE_PORT))"
 	@echo "  make ce-docker          CE docker preview on :$(CE_PORT)"
@@ -35,7 +45,7 @@ help:
 	@echo "  make ops-smoke          smoke public Railway MCP (mcp.warbleoss.org)"
 	@echo "  make ops-deploy         railway up via helper script"
 	@echo "  make sandbox-test       lint/test project-sandbox chart"
-	@echo "  make sandbox-template   render sandbox (PROJECT=name)"
+	@echo "  make sandbox-template   render sandbox (PROJECT=name PROVIDER=gcp|azure)"
 	@echo "  make clean              remove bin/"
 
 hooks:
@@ -79,7 +89,7 @@ agent-demo: starling-lite
 	@$(BIN)/starling-lite --mode=readonly --transport=http --addr=:8822 \
 	  --registry=$(ROOT)/mcp/tools/registry.json & echo $$! > /tmp/starling-lite-demo.pid
 	@sleep 1
-	@python3 agents/reflexion/run.py \
+	@python3 examples/reflexion/run.py \
 	  --mcp http://127.0.0.1:8822/mcp \
 	  --path shrikeops-demo/k8s/bad/root-container.yaml \
 	  || true
@@ -117,15 +127,15 @@ agentgateway-image:
 	docker push $(REGISTRY)/starling-lite:latest
 
 agentgateway-apply:
-	kubectl apply -f $(ROOT)/deploy/agentgateway/k8s/
+	kubectl apply -k $(ROOT)/deploy/agentgateway/k8s/overlays/$(PROVIDER)
 	kubectl -n warblecloud-ai rollout status deploy/agentgateway --timeout=180s || true
 	kubectl -n warblecloud-ai get deploy,svc,pods -l app=agentgateway
 
 # ── Always-on PaaS (Railway / Fly / Render) ──────────────────────────────────
 
 railway-image:
-	docker build -f $(ROOT)/deploy/railway/Dockerfile -t $(RAILWAY_IMAGE) $(ROOT)
-	@echo "built $(RAILWAY_IMAGE) — deploy: see deploy/railway/README.md"
+	docker build -f $(ROOT)/deploy/optional/railway/Dockerfile -t $(RAILWAY_IMAGE) $(ROOT)
+	@echo "built $(RAILWAY_IMAGE) — deploy: see deploy/optional/railway/README.md"
 
 railway-run: railway-image
 	docker run --rm -p 8080:8080 -e PORT=8080 -e STARLING_MODE=readonly $(RAILWAY_IMAGE)
@@ -179,4 +189,8 @@ sandbox-test:
 
 PROJECT ?= demo
 sandbox-template:
-	helm template sbx-$(PROJECT) charts/project-sandbox --set project=$(PROJECT)
+	helm template sbx-$(PROJECT) charts/project-sandbox --set project=$(PROJECT) \
+	  -f charts/project-sandbox/values-$(PROVIDER).yaml
+
+provider-manifests:
+	./scripts/ci/test-providers.sh

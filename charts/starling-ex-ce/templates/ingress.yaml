@@ -6,6 +6,12 @@ metadata:
   labels:
     {{- include "starling-ex-ce.labels" . | nindent 4 }}
   annotations:
+    {{- include "starling-ex-ce.providerIdentity" . | nindent 4 }}
+    {{- if .Values.applyProviderAnnotations }}
+    {{- with (index .Values.providers (include "starling-ex-ce.providerName" .)).ingressAnnotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+    {{- end }}
     {{- if not .Values.ingress.auth.enabled }}
     {{- fail "ingress.auth.enabled must stay true when ingress.enabled is true" }}
     {{- end }}

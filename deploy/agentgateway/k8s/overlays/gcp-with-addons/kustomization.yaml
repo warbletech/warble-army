@@ -1,0 +1,10 @@
+# Renders the default GKE overlay plus optional workload identity, node selector,
+# and persistence. Not the default apply path.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../gcp
+components:
+  - ../gcp/components/workload-identity
+  - ../gcp/components/node-selector
+  - ../gcp/components/persistence

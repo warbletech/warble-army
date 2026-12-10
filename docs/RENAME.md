@@ -39,7 +39,7 @@ below are done.
 | MCP client key `"warble-army"` | README, `mcp/config/starling-lite.example.json`, Agent Gateway configs | Changes the tool prefix users already have configured |
 | K8s names and labels (`warble-army-mcp`, `warble-army-mcp-readonly`, `app.kubernetes.io/part-of: warble-army`, namespace `warble-army`) | `deploy/agentgateway/k8s/*`, `charts/starling-ex-ce`, `scripts/install.sh` | Renaming creates new objects next to the old ones on existing clusters |
 | Old umbrella tag naming `army-v0.1.0` | `docs/MAINTAINING.md` | Describes existing tag history |
-| `docs/RELEASING.md`, `docs/CI.md`, Railway / starling-lite Dockerfiles, `deploy/railway/README.md` | — | Being edited by open PRs #45 / #46; rename after they merge to avoid conflicts |
+| `docs/RELEASING.md`, `docs/CI.md`, Railway / starling-lite Dockerfiles, `deploy/optional/railway/README.md` | — | Being edited by open PRs #45 / #46; rename after they merge to avoid conflicts |
 
 ## Admin checklist (needs org owner / admin)
 

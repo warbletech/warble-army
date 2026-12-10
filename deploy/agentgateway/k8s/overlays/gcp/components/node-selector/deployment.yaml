@@ -1,0 +1,11 @@
+# Pin to a GKE node pool. Change default-pool to the pool on the cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentgateway
+  namespace: warblecloud-ai
+spec:
+  template:
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-nodepool: default-pool

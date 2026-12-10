@@ -1,4 +1,4 @@
-# oauth2-proxy for the public Starling Lite Ingress (deploy/agentgateway/k8s/50-ingress.yaml).
+# oauth2-proxy for the public Starling Lite Ingress (deploy/agentgateway/k8s/base/50-ingress.yaml).
 # Not applied by CI. Do not apply until the Secret below exists, and do not
 # apply 50-ingress.yaml until this Deployment is Ready.
 #

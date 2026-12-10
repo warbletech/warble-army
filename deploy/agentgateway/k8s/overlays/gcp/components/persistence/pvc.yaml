@@ -1,0 +1,13 @@
+# GKE persistent disk. premium-rwo is the pd-ssd StorageClass on GKE.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agentgateway-data
+  namespace: warblecloud-ai
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: premium-rwo
+  resources:
+    requests:
+      storage: 1Gi

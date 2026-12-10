@@ -1,0 +1,7 @@
+# Azure Kubernetes Service (AKS).
+provider: azure
+# nodeSelector:
+#   kubernetes.azure.com/mode: user
+# workloadIdentity:
+#   enabled: true
+#   azureClientId: "00000000-0000-0000-0000-000000000000"

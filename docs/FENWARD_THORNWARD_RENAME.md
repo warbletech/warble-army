@@ -35,7 +35,7 @@ These steps depend on the new module paths, so they can only happen once the sub
 2. `mcp/starling-lite/go.mod`: change the `require` and `replace` entries to `github.com/warbletech/fenward => ../../fenward` and `github.com/warbletech/thornward/scanner => ../../thornward/scanner`, then update the imports in `mcp/starling-lite/internal/**`.
 3. Workflows: update `check.yml`, `publish-starling-lite.yml`, `deploy-starling-lite.yml` and `release.yml`, including their path filters, cache keys, `bin/heron-ops` and the `shrikeops-demo/...` manifest paths.
 4. Scripts: update `scripts/submodules.sh`, `scripts/release/build-artifacts.sh`, `scripts/sync-warble-ci-pat-from-gcp.sh` and `scripts/ci/starling-lite-smoke.py`.
-5. Deploy files: update `deploy/agentgateway/Dockerfile.starling-lite`, `deploy/railway/Dockerfile` and `railway.toml`, then rename `mcp/config/heron-ops.example.json`.
+5. Deploy files: update `deploy/agentgateway/Dockerfile.starling-lite`, `deploy/optional/railway/Dockerfile` and `railway.toml`, then rename `mcp/config/heron-ops.example.json`.
 6. Repo config: update `.github/CODEOWNERS`, `.github/labels.yml`, the bug report form and the PR template.
 7. Docs: update `docs/BRAND.md`, `docs/architecture.md` and the other prose mentions. The Sandbox application draft in `docs/cncf/` is covered by its own PR.
 8. Metrics: Prometheus queries and dashboards that use `heron_ops_*` must switch to `fenward_*`.

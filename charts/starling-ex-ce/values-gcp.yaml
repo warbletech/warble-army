@@ -1,0 +1,18 @@
+# Google Kubernetes Engine (GKE). GCP is the default provider.
+# helm template starling-ex-ce charts/starling-ex-ce -f charts/starling-ex-ce/values-gcp.yaml --set image.tag=<sha>
+provider: gcp
+applyProviderAnnotations: true
+
+# Uncomment to pull the dogfood image from Google Artifact Registry (GAR)
+# instead of GHCR:
+# image:
+#   repository: us-central1-docker.pkg.dev/warble-tech/warble/starling-lite
+
+# Uncomment to pin a GKE node pool:
+# nodeSelector:
+#   cloud.google.com/gke-nodepool: default-pool
+
+# Uncomment to turn on GKE Workload Identity (replace PROJECT_ID):
+# workloadIdentity:
+#   enabled: true
+#   gcpServiceAccount: starling-lite@PROJECT_ID.iam.gserviceaccount.com

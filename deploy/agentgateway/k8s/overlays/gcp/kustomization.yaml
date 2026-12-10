@@ -1,0 +1,20 @@
+# Google Kubernetes Engine (GKE). This is the default provider overlay.
+# Registry: Google Artifact Registry (GAR).
+# Optional add-ons (not applied by this file): components/workload-identity,
+# components/node-selector, components/persistence.
+# overlays/gcp-with-addons renders them.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+labels:
+  - pairs:
+      warblecloud.com/provider: gcp
+      warblecloud.com/platform: gke
+    includeSelectors: false
+patches:
+  - path: service-neg.yaml
+images:
+  - name: starling-lite
+    newName: us-central1-docker.pkg.dev/warble-tech/warble/starling-lite
+    newTag: 6c6505f

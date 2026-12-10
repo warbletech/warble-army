@@ -8,14 +8,14 @@
 
 [build]
 builder = "DOCKERFILE"
-dockerfilePath = "deploy/railway/Dockerfile"
+dockerfilePath = "deploy/optional/railway/Dockerfile"
 # watchPatterns keep rebuilds focused
 watchPatterns = [
   "mcp/starling-lite/**",
   "heron-ops/**",
   "shrikeops/**",
   "mcp/tools/**",
-  "deploy/railway/**",
+  "deploy/optional/railway/**",
 ]
 
 [deploy]

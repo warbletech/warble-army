@@ -1,0 +1,22 @@
+# Azure Kubernetes Service (AKS).
+# helm template starling-ex-ce charts/starling-ex-ce -f charts/starling-ex-ce/values-azure.yaml --set image.tag=<sha>
+provider: azure
+applyProviderAnnotations: true
+
+# Uncomment to pull from Azure Container Registry (ACR). Replace example
+# with the registry name:
+# image:
+#   repository: example.azurecr.io/warble/starling-lite
+
+# Uncomment to schedule onto AKS user nodes:
+# nodeSelector:
+#   kubernetes.azure.com/mode: user
+
+# Uncomment to turn on AKS Workload Identity (replace the client id):
+# workloadIdentity:
+#   enabled: true
+#   azureClientId: "00000000-0000-0000-0000-000000000000"
+
+# Ingress stays nginx so the chart's forward-auth contract is unchanged.
+# For Application Gateway, set ingress.className to azure-application-gateway
+# and add AGIC annotations under ingress.annotations.
