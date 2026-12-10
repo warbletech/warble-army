@@ -1,3 +1,5 @@
+{{- $name := include "sandbox.providerName" . -}}
+{{- $cfg := index .Values.providers $name -}}
 {{- if not (regexMatch "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$" (include "sandbox.project" .)) }}
 {{- fail "project must be a DNS-1123 label" }}
 {{- end }}
@@ -11,6 +13,10 @@ metadata:
     pod-security.kubernetes.io/enforce-version: latest
     pod-security.kubernetes.io/audit: {{ .Values.podSecurity }}
     pod-security.kubernetes.io/warn: {{ .Values.podSecurity }}
+  annotations:
+    warblecloud.com/provider: {{ $name | quote }}
+    warblecloud.com/platform: {{ $cfg.platform | quote }}
+    warblecloud.com/default-storage-class: {{ $cfg.storageClass | quote }}
 ---
 apiVersion: v1
 kind: ServiceAccount
@@ -19,4 +25,19 @@ metadata:
   namespace: {{ include "sandbox.namespace" . }}
   labels:
     {{- include "sandbox.labels" . | nindent 4 }}
+    {{- if and .Values.workloadIdentity.enabled (eq $name "azure") }}
+    azure.workload.identity/use: "true"
+    {{- end }}
+  annotations:
+    warblecloud.com/provider: {{ $name | quote }}
+    warblecloud.com/platform: {{ $cfg.platform | quote }}
+    {{- if .Values.workloadIdentity.enabled }}
+    {{- if eq $name "gcp" }}
+    iam.gke.io/gcp-service-account: {{ required "workloadIdentity.gcpServiceAccount is required for GKE Workload Identity" .Values.workloadIdentity.gcpServiceAccount | quote }}
+    {{- else if eq $name "azure" }}
+    azure.workload.identity/client-id: {{ required "workloadIdentity.azureClientId is required for AKS Workload Identity" .Values.workloadIdentity.azureClientId | quote }}
+    {{- else }}
+    {{- fail (printf "workload identity is not defined for provider %q" $name) }}
+    {{- end }}
+    {{- end }}
 automountServiceAccountToken: false

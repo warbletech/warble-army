@@ -17,7 +17,7 @@ licence of the out-of-scope `starling` release channel.
 | Heron Ops | heron-ops | Apache-2.0 | Go modules |
 | ShrikeOps scanner | shrikeops `scanner/` | Apache-2.0 | Go modules |
 | ShrikeOps web frontend | shrikeops `frontend/` | Apache-2.0 | npm packages (from `package-lock.json`) |
-| Reflexion agent scaffold | warble-army `agents/reflexion` | Apache-2.0 | Python standard library only, no third-party packages |
+| Reflexion agent scaffold | warble-army `examples/reflexion` | Apache-2.0 | Python standard library only, no third-party packages |
 | Scanners run as external binaries | Pluto, Polaris, kube-score | see below | Upstream licence only (not linked) |
 | `starling` (CLI release channel) | starling | **none detected** | **Excluded from the sandbox scope** |
 

@@ -15,6 +15,7 @@
 # Env:
 #   CE_PORT=8822  CE_NS=warble-army  CE_RELEASE=starling-ex-ce
 #   CE_MODE=readonly  CE_IMAGE=starling-lite:ce
+#   CE_PROVIDER=gcp|azure   # default gcp (GKE). azure selects AKS values.
 #   CE_IMAGE_TAG=<published git sha>   # required for `helm` against a cluster
 #
 set -euo pipefail
@@ -29,6 +30,7 @@ CE_MODE="${CE_MODE:-readonly}"
 CE_IMAGE="${CE_IMAGE:-starling-lite:ce}"
 CE_PID_FILE="${CE_PID_FILE:-/tmp/starling-ex-ce.pid}"
 CE_CTR_NAME="${CE_CTR_NAME:-starling-ex-ce}"
+CE_PROVIDER="${CE_PROVIDER:-gcp}"
 CHART="$ROOT/charts/starling-ex-ce"
 PUBLIC_DEMO="${PUBLIC_DEMO:-https://mcp.warbleoss.org}"
 
@@ -36,8 +38,13 @@ log()  { printf '==> %s\n' "$*"; }
 die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || die "missing: $1"; }
 
+case "$CE_PROVIDER" in
+  gcp|azure) ;;
+  *) die "CE_PROVIDER must be gcp (GKE) or azure (AKS)" ;;
+esac
+
 cmd_help() {
-  sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 cmd_local() {
@@ -68,7 +75,7 @@ cmd_local() {
 cmd_docker() {
   need docker
   log "building CE image $CE_IMAGE"
-  docker build -f "$ROOT/deploy/railway/Dockerfile" -t "$CE_IMAGE" "$ROOT"
+  docker build -f "$ROOT/deploy/optional/railway/Dockerfile" -t "$CE_IMAGE" "$ROOT"
 
   if docker ps -a --format '{{.Names}}' | grep -qx "$CE_CTR_NAME"; then
     log "removing existing container $CE_CTR_NAME"
@@ -93,9 +100,12 @@ cmd_helm_template() {
   [[ -d "$CHART" ]] || die "chart missing: $CHART"
   # "local" only renders the manifest. It is not a GHCR tag.
   local render_tag="${CE_IMAGE_TAG:-local}"
-  log "helm template dry-run (namespace=$CE_NS, image.tag=$render_tag, not a published pull)"
+  local values="$CHART/values-${CE_PROVIDER}.yaml"
+  [[ -f "$values" ]] || die "missing provider values: $values"
+  log "helm template dry-run (namespace=$CE_NS, provider=$CE_PROVIDER, image.tag=$render_tag, not a published pull)"
   helm template "$CE_RELEASE" "$CHART" \
     --namespace "$CE_NS" \
+    -f "$values" \
     --set mode="$CE_MODE" \
     --set image.tag="$render_tag" \
     --set publicDemoUrl="$PUBLIC_DEMO/mcp" \
@@ -116,18 +126,21 @@ cmd_helm() {
   fi
 
   # Guard: refuse accidental prod unless CE_FORCE=1
-  if [[ "$ctx" == *gke* || "$ctx" == *prod* ]] && [[ "${CE_FORCE:-0}" != "1" ]]; then
-    die "context looks shared/prod ($ctx). Set CE_FORCE=1 to install, or use local/docker preview"
+  if [[ "$ctx" == *gke* || "$ctx" == *aks* || "$ctx" == *prod* ]] && [[ "${CE_FORCE:-0}" != "1" ]]; then
+    die "context looks shared/prod ($ctx). Set CE_FORCE=1 to install, or use local/docker preview. Select GKE or AKS with CE_PROVIDER=gcp|azure."
   fi
 
   if [[ -z "${CE_IMAGE_TAG:-}" ]]; then
     die "CE_IMAGE_TAG is required. Set it to the full git SHA pushed by .github/workflows/publish-starling-lite.yml. No GHCR tag has been published from this tree."
   fi
 
-  log "helm upgrade --install $CE_RELEASE (ns=$CE_NS, image.tag=$CE_IMAGE_TAG)"
+  local values="$CHART/values-${CE_PROVIDER}.yaml"
+  [[ -f "$values" ]] || die "missing provider values: $values"
+  log "helm upgrade --install $CE_RELEASE (ns=$CE_NS, provider=$CE_PROVIDER, image.tag=$CE_IMAGE_TAG)"
   helm upgrade --install "$CE_RELEASE" "$CHART" \
     --namespace "$CE_NS" \
     --create-namespace \
+    -f "$values" \
     --set mode="$CE_MODE" \
     --set image.tag="$CE_IMAGE_TAG" \
     --set publicDemoUrl="$PUBLIC_DEMO/mcp" \

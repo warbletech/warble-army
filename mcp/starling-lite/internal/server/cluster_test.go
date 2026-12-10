@@ -104,7 +104,7 @@ func TestNoClusterCallExplains(t *testing.T) {
 			t.Fatalf("%s: expected error result, got %+v", n, res)
 		}
 		msg := res.Content[0].Text
-		for _, want := range []string{n, "scan-only", "scan_manifest", "kind create cluster", "deploy/demo-cluster"} {
+		for _, want := range []string{n, "scan-only", "scan_manifest", "kind create cluster", "deploy/optional/demo-cluster"} {
 			if !strings.Contains(msg, want) {
 				t.Errorf("%s: message missing %q: %s", n, want, msg)
 			}

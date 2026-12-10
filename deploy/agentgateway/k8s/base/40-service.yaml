@@ -6,8 +6,6 @@ metadata:
   labels:
     app: agentgateway
     app.kubernetes.io/part-of: warble-army
-  annotations:
-    cloud.google.com/neg: '{"ingress":true}'
 spec:
   type: ClusterIP
   selector:

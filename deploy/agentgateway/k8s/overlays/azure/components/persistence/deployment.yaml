@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentgateway
+  namespace: warblecloud-ai
+spec:
+  template:
+    spec:
+      containers:
+        - name: starling-lite
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/starling-lite
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: agentgateway-data

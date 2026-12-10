@@ -17,7 +17,7 @@ updates:
         patterns: ["*"]
 
   - package-ecosystem: pip
-    directory: /agents/reflexion
+    directory: /examples/reflexion
     schedule:
       interval: weekly
     labels: ["area/agents", "kind/dependencies"]
@@ -47,7 +47,7 @@ updates:
   # digests (and tags) current.
   - package-ecosystem: docker
     directories:
-      - /deploy/railway
+      - /deploy/optional/railway
       - /deploy/agentgateway
     schedule:
       interval: weekly

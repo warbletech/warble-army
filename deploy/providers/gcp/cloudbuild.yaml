@@ -1,4 +1,6 @@
-# gcloud builds submit --config=deploy/agentgateway/cloudbuild.yaml .
+# GCP (GKE) image build into Google Artifact Registry (GAR).
+# gcloud builds submit --config=deploy/providers/gcp/cloudbuild.yaml .
+# Azure (AKS) counterpart: deploy/providers/azure/build.sh
 substitutions:
   _TAG: latest
   _REGISTRY: us-central1-docker.pkg.dev/warble-tech/warble

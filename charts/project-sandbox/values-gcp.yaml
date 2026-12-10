@@ -1,0 +1,7 @@
+# Google Kubernetes Engine (GKE). GCP is the default provider.
+provider: gcp
+# nodeSelector:
+#   cloud.google.com/gke-nodepool: default-pool
+# workloadIdentity:
+#   enabled: true
+#   gcpServiceAccount: sandbox-runner@PROJECT_ID.iam.gserviceaccount.com

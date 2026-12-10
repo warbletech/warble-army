@@ -1,0 +1,16 @@
+# Provider-neutral Agent Gateway manifests.
+# Apply an overlay, not this base:
+#   kubectl apply -k deploy/agentgateway/k8s/overlays/gcp     # GKE, the default
+#   kubectl apply -k deploy/agentgateway/k8s/overlays/azure   # AKS
+#
+# 00-namespace.yaml is comments only (the deploy reuses namespace warblecloud-ai)
+# and is intentionally not listed.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 10-configmap.yaml
+  - 20-rbac.yaml
+  - 30-deployment.yaml
+  - 40-service.yaml
+  - 50-ingress.yaml
+  - 51-oauth2-proxy.yaml

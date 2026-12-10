@@ -1,4 +1,15 @@
 # Starling EX Community Edition — default values
+#
+# Cloud provider. gcp is Google Kubernetes Engine (GKE) and is the default.
+# azure is Azure Kubernetes Service (AKS).
+#   helm template -f values-gcp.yaml
+#   helm template -f values-azure.yaml
+#   --set provider=azure
+provider: gcp
+
+# When true, the Service receives that provider's load-balancer annotations
+# (GKE NEG, or AKS load balancer). Set false for kind or any other cluster.
+applyProviderAnnotations: true
 
 nameOverride: ""
 fullnameOverride: "starling-ex-ce"
@@ -23,6 +34,50 @@ serviceAccount:
 service:
   type: ClusterIP
   port: 8822
+  # Merged after the selected provider's annotations. Same keys override.
+  annotations: {}
+
+# Provider catalogue. The chart renders providers[provider] only.
+# Registries are the dogfood hosts. The published image stays on GHCR until
+# image.repository is overridden (see values-gcp.yaml / values-azure.yaml).
+providers:
+  gcp:
+    platform: gke
+    registry: us-central1-docker.pkg.dev
+    # GKE pd-ssd StorageClass. Used when persistence.enabled is true.
+    storageClass: premium-rwo
+    serviceAnnotations:
+      cloud.google.com/neg: '{"ingress":true}'
+    ingressAnnotations: {}
+  azure:
+    platform: aks
+    # Replace example with the Azure Container Registry name.
+    registry: example.azurecr.io
+    # AKS Azure Disk CSI StorageClass.
+    storageClass: managed-csi
+    serviceAnnotations:
+      service.beta.kubernetes.io/azure-load-balancer-internal: "false"
+      service.beta.kubernetes.io/azure-load-balancer-health-probe-request-path: /health
+    ingressAnnotations: {}
+
+# GKE Workload Identity uses gcpServiceAccount (iam.gke.io/gcp-service-account).
+# AKS Workload Identity uses azureClientId (azure.workload.identity/client-id).
+workloadIdentity:
+  enabled: false
+  gcpServiceAccount: ""
+  azureClientId: ""
+
+# Optional scheduling pin. Leave empty to run on any node.
+# GKE example:  cloud.google.com/gke-nodepool: default-pool
+# AKS example:  kubernetes.azure.com/mode: user
+nodeSelector: {}
+
+# Optional PVC. storageClass empty means the selected provider's storageClass.
+persistence:
+  enabled: false
+  storageClass: ""
+  size: 1Gi
+  accessMode: ReadWriteOnce
 
 # MCP server mode: readonly | readwrite
 mode: readonly
@@ -65,6 +120,6 @@ ingress:
     enabled: true
     secretName: starling-ex-lite-tls
 
-# Demo link (docs only) — always-on Railway / custom domain
+# Demo link (docs only)
 publicDemoUrl: https://mcp.warbleoss.org/mcp
 docsUrl: https://warbleoss.org

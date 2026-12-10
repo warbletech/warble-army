@@ -57,7 +57,7 @@ jobs:
             heron-ops/go.sum
             shrikeops/scanner/go.sum
 
-      # Same pinned versions as deploy/railway/Dockerfile and the ShrikeOps README.
+      # Same pinned versions as deploy/optional/railway/Dockerfile and the ShrikeOps README.
       - name: Install ShrikeOps scanners (pluto, polaris, kube-score)
         env:
           PLUTO_VERSION: "5.24.4"
@@ -194,7 +194,7 @@ jobs:
           python-version: "3.12"
 
       - name: Reflexion unit tests
-        run: python3 -m unittest discover -s agents/reflexion/tests -v
+        run: python3 -m unittest discover -s examples/reflexion/tests -v
 
       - name: Run Reflexion agent over HTTP MCP
         run: |
@@ -210,7 +210,7 @@ jobs:
             curl -sf http://127.0.0.1:8822/health && break
             sleep 0.5
           done
-          python3 agents/reflexion/run.py \
+          python3 examples/reflexion/run.py \
             --mcp http://127.0.0.1:8822/mcp \
             --path shrikeops-demo/k8s/bad/root-container.yaml
           kill "$(cat /tmp/sl.pid)" 2>/dev/null || true
@@ -238,3 +238,26 @@ jobs:
           version: v3.16.4
       - name: Render GHCR image reference
         run: ./scripts/ci/test-starling-ex-ce-chart.sh
+
+  provider-manifests:
+    name: gcp and azure manifests
+    runs-on: ${{ (github.repository_owner == 'warbletech' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && 'warble-ci' || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: v3.16.4
+      - name: Install kustomize and kubeconform
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/kustomize.tar.gz https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.6.0/kustomize_v5.6.0_linux_amd64.tar.gz
+          tar -xzf /tmp/kustomize.tar.gz -C /tmp kustomize
+          sudo install -m 0755 /tmp/kustomize /usr/local/bin/kustomize
+          curl -fsSL -o /tmp/kubeconform.tar.gz https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
+          sudo install -m 0755 /tmp/kubeconform /usr/local/bin/kubeconform
+          kustomize version
+          kubeconform -v
+      - name: Render GKE and AKS manifests
+        run: ./scripts/ci/test-providers.sh

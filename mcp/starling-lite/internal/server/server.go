@@ -339,7 +339,7 @@ func (s *Server) noClusterMessage(tool string) string {
 		"(scan-only mode). scan_manifest and propose_remediation still work: pass YAML as manifest=... . "+
 		"To use cluster tools, run starling-lite with a kubeconfig, e.g. against a local kind cluster: "+
 		"kind create cluster && starling-lite --transport=http --mode=readonly "+
-		"(see https://github.com/warbletech/warble-army/tree/main/deploy/demo-cluster).", tool)
+		"(see https://github.com/warbletech/warble-army/tree/main/deploy/optional/demo-cluster).", tool)
 	if s.clusterE != nil {
 		msg += " Detail: " + s.clusterE.Error()
 	}

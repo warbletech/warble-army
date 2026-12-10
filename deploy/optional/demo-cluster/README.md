@@ -25,9 +25,9 @@ This directory has what it takes to attach a cluster. **Nothing here is applied 
    `ALLOW_ANY_CONTEXT=1 scripts/broken-workloads.sh apply all` against that cluster.
    They stay broken on purpose (CrashLoopBackOff, OOMKilled, ImagePullBackOff, Pending, ...).
    Optional: metrics-server for `list_pod_metrics` / `list_node_metrics` (GKE ships it).
-3. **RBAC.** `kubectl --context <demo> apply -f deploy/demo-cluster/rbac.yaml`
+3. **RBAC.** `kubectl --context <demo> apply -f deploy/optional/demo-cluster/rbac.yaml`
    (after the samples, so the demo namespaces exist).
-4. **Kubeconfig.** `deploy/demo-cluster/make-kubeconfig.sh --context <demo> --out demo.kubeconfig`.
+4. **Kubeconfig.** `deploy/optional/demo-cluster/make-kubeconfig.sh --context <demo> --out demo.kubeconfig`.
    Treat the file as a secret; delete it after step 5.
 5. **Attach.** Set it on the Railway service, which redeploys it:
    `base64 -w0 demo.kubeconfig | railway variables set KUBECONFIG_B64=@/dev/stdin`

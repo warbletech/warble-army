@@ -32,8 +32,10 @@ spec:
       containers:
         # MCP backend (Warble Flock tools)
         - name: starling-lite
-          # Build+push: make agentgateway-image REGISTRY=us-central1-docker.pkg.dev/warble-tech/warble
-          image: us-central1-docker.pkg.dev/warble-tech/warble/starling-lite:6c6505f
+          # Provider overlays rewrite this name:
+          #   gcp (GKE)   → Google Artifact Registry (GAR)
+          #   azure (AKS) → Azure Container Registry (ACR)
+          image: starling-lite:6c6505f
           imagePullPolicy: IfNotPresent
           args:
             - --mode=readonly

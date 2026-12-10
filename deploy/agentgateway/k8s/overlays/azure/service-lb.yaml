@@ -1,0 +1,13 @@
+# AKS load-balancer annotations. They take effect when the Service type is
+# LoadBalancer; on the default ClusterIP they record the provider choice.
+# Ingress stays nginx (portable). For Application Gateway, set
+# ingressClassName: azure-application-gateway in a local patch.
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentgateway
+  namespace: warblecloud-ai
+  annotations:
+    service.beta.kubernetes.io/azure-load-balancer-internal: "false"
+    service.beta.kubernetes.io/azure-load-balancer-health-probe-request-path: /health
+    warblecloud.com/load-balancer: aks-load-balancer

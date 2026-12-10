@@ -1,3 +1,10 @@
+{{- define "sandbox.providerName" -}}
+{{- if not (has .Values.provider (list "gcp" "azure")) -}}
+{{- fail (printf "provider must be gcp (GKE) or azure (AKS), got %q" .Values.provider) -}}
+{{- end -}}
+{{- .Values.provider -}}
+{{- end -}}
+
 {{- define "sandbox.project" -}}
 {{- required "project is required" .Values.project -}}
 {{- end -}}

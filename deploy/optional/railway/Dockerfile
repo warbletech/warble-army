@@ -1,7 +1,7 @@
 # Starling Lite MCP — Railway / Fly / Render (always-on PaaS)
 # Build context: warble-army repository root
 #
-#   docker build -f deploy/railway/Dockerfile -t starling-lite .
+#   docker build -f deploy/optional/railway/Dockerfile -t starling-lite .
 #   docker run -p 8080:8080 -e PORT=8080 starling-lite
 
 # ShrikeOps scanners — without these, scan_* results are reported as incomplete.
@@ -27,7 +27,7 @@ COPY heron-ops ./heron-ops
 COPY shrikeops ./shrikeops
 COPY mcp/tools ./mcp/tools
 # Git commit stamped by CD (.github/workflows/deploy-starling-lite.yml); "dev" in git.
-COPY deploy/railway/REVISION /src/REVISION
+COPY deploy/optional/railway/REVISION /src/REVISION
 
 WORKDIR /src/mcp/starling-lite
 RUN go mod tidy \

@@ -16,11 +16,18 @@ spec:
     metadata:
       labels:
         {{- include "sandbox.labels" . | nindent 8 }}
+        {{- if and .Values.workloadIdentity.enabled (eq (include "sandbox.providerName" .) "azure") }}
+        azure.workload.identity/use: "true"
+        {{- end }}
     spec:
       serviceAccountName: sandbox-runner
       automountServiceAccountToken: false
       enableServiceLinks: false
       restartPolicy: Never
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       securityContext:
         runAsNonRoot: true
         runAsUser: 65532

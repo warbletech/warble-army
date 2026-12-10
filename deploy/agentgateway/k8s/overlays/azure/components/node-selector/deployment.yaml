@@ -1,0 +1,11 @@
+# Schedule onto AKS user-mode nodes (not the system pool).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentgateway
+  namespace: warblecloud-ai
+spec:
+  template:
+    spec:
+      nodeSelector:
+        kubernetes.azure.com/mode: user

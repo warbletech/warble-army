@@ -1,5 +1,5 @@
 # Multi-stage build: Starling Lite MCP for Warble Army (GKE / local)
-# For Railway/Fly always-on PaaS, prefer deploy/railway/Dockerfile (PORT-aware).
+# For Railway/Fly always-on PaaS, prefer deploy/optional/railway/Dockerfile (PORT-aware).
 # ShrikeOps scanners — without these, scan_* results are reported as incomplete.
 # Static Go binaries, so they run on distroless/static. Versions match the
 # ShrikeOps README "Requirements" (parsers are tested against them).

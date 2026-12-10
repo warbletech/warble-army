@@ -33,7 +33,7 @@ type object struct {
 
 func loadRBAC(t *testing.T) []object {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "deploy", "demo-cluster", "rbac.yaml"))
+	b, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "deploy", "optional", "demo-cluster", "rbac.yaml"))
 	if err != nil {
 		t.Fatal(err)
 	}

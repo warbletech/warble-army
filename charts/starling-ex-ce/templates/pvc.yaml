@@ -1,0 +1,19 @@
+{{- if .Values.persistence.enabled }}
+{{- $name := include "starling-ex-ce.providerName" . -}}
+{{- $cfg := index .Values.providers $name -}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "starling-ex-ce.fullname" . }}
+  labels:
+    {{- include "starling-ex-ce.labels" . | nindent 4 }}
+  annotations:
+    {{- include "starling-ex-ce.providerIdentity" . | nindent 4 }}
+spec:
+  accessModes:
+    - {{ .Values.persistence.accessMode | quote }}
+  storageClassName: {{ .Values.persistence.storageClass | default $cfg.storageClass | quote }}
+  resources:
+    requests:
+      storage: {{ .Values.persistence.size | quote }}
+{{- end }}
