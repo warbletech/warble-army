@@ -1,0 +1,92 @@
+name: Good first issue (maintainers)
+description: Maintainers - file a small, well-scoped task that suits a first-time contributor.
+title: "good first issue: "
+labels: ["good first issue", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This form is for maintainers** (and contributors a maintainer has asked to write one up).
+        Looking for something to work on? Browse this repository's open issues with the `good first issue` label and comment on one to claim it.
+        Have an idea that is not newcomer-sized? Use the **Enhancement** form instead.
+
+        A good first issue is small (a few hours), self-contained, and fully described here, so a newcomer never has to guess.
+        Do not file security issues here. See SECURITY.md in this repository for private reporting.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One or two sentences. What should be different when this is done, and why does it help users?
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: Area / component
+      description: The directory, package, doc page or feature this touches.
+      placeholder: "e.g. docs/, scanner/, charts/, README"
+    validations:
+      required: true
+  - type: textarea
+    id: starting-points
+    attributes:
+      label: Starting points
+      description: Link the files, functions or docs to open first. Name an example or similar change to copy from if there is one.
+      placeholder: |
+        - path/to/file.ext (the thing to change)
+        - path/to/similar_example.ext (a similar change to follow)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What "done" looks like, as a checklist a reviewer can tick off.
+      placeholder: |
+        - [ ] ...
+        - [ ] Docs or tests updated where relevant
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How to verify locally
+      description: The exact commands to build, test or preview the change on a laptop, and what a passing result looks like. No private infrastructure or secrets.
+      placeholder: |
+        ```bash
+        # the exact commands for this repo, for example a make target,
+        # go test ./..., or python3 -m http.server 8080 for site changes
+        ```
+    validations:
+      required: true
+  - type: dropdown
+    id: effort
+    attributes:
+      label: Estimated effort
+      options:
+        - "Under 1 hour"
+        - "1 to 3 hours"
+        - "Half a day"
+    validations:
+      required: true
+  - type: textarea
+    id: mentor
+    attributes:
+      label: Hints and who to ask
+      description: Gotchas, background reading, and the maintainer who can answer questions in the issue thread. Optional.
+  - type: checkboxes
+    id: maintainer-checks
+    attributes:
+      label: Maintainer checklist
+      options:
+        - label: It can be finished without private infrastructure, credentials or unresolved design decisions.
+          required: true
+        - label: The scope is a single change that fits in one focused pull request.
+          required: true
+        - label: I will review a pull request for it, or have named someone who will.
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        **For whoever picks this up:** comment to claim it before you start, branch from the default branch, and link your PR with `Fixes #<number>`.
+        Sign off every commit (`git commit -s`). See CONTRIBUTING.md. Contributions are licensed under Apache-2.0.

@@ -1,0 +1,98 @@
+name: Enhancement
+description: Propose a new capability or an improvement to an existing one.
+title: "enhancement: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Describe the problem first. We discuss the design in this issue before any code is written, so you do not spend time on a change that does not fit.
+        Not sure it is an enhancement? Check the README and ROADMAP.md (if the repo has one) first.
+        **Security issues must not be filed here.** See SECURITY.md in this repository for private reporting.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What are you trying to do, and why is it hard or impossible today? Real examples help.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should happen instead. Include the user-facing change (CLI flags, config, API, docs) if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches, or workarounds you use today, and why they fall short.
+  - type: dropdown
+    id: impact
+    attributes:
+      label: What would change?
+      multiple: true
+      options:
+        - "Documentation only"
+        - "Behavior of an existing feature"
+        - "New feature or option"
+        - "CLI, config or API surface"
+        - "Build, CI or release tooling"
+        - "Not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: Rough size
+      description: Large ideas are easier to land as a tracking issue plus small follow-ups.
+      options:
+        - "Small (one focused pull request)"
+        - "Medium (a few pull requests)"
+        - "Large (needs a design discussion or RFC first)"
+        - "Not sure"
+    validations:
+      required: true
+  - type: dropdown
+    id: safety
+    attributes:
+      label: Does this add or change a write path (mutating cluster state)?
+      description: Write paths must follow the [safety guide](https://github.com/warbletech/warble-army/blob/main/docs/safety.md) (read-only default, dry-run first, namespace allowlist, audit).
+      options:
+        - "No - read-only only"
+        - "Yes - see safety notes below"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: scope-fit
+    attributes:
+      label: Scope and roadmap fit
+      description: Why does this belong in this repository? Link the README or ROADMAP.md section it extends, if any.
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Can you help build it?
+      options:
+        - "Yes, I would like to implement it"
+        - "I can help test or review"
+        - "No, I am only proposing it"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context / safety notes
+      description: Links, screenshots, related issues, and any safety notes for a write path. Remove secrets, kubeconfigs and tokens.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I understand that maintainers decide whether and when an enhancement is accepted.
+          required: true
+        - label: I removed secrets, kubeconfigs and tokens from everything above.
+          required: true

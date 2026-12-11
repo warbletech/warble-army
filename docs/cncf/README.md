@@ -1,4 +1,4 @@
-# CNCF donation — Starling EX Community
+# CNCF Sandbox preparation — warble-flock
 
 | Document | Purpose |
 |----------|---------|

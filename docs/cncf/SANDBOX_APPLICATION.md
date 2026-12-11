@@ -6,7 +6,7 @@
 
 > **Speaking rule:** don't describe this project as "donated", "contributed", or "a CNCF project" until the CNCF TOC votes to accept it **and** the Contribution Agreement is signed. Until then it is "a project preparing a CNCF Sandbox application".
 
-**Last refreshed:** 21 November 2026. Facts come from this repository, the public demo at https://mcp.warbleoss.org, and the current CNCF Sandbox form.
+**Last refreshed:** 11 December 2026. Facts come from this repository, the public demo at https://mcp.warbleoss.org, the GitHub API, and the current CNCF Sandbox form.
 
 ---
 
@@ -30,8 +30,8 @@ Open-source Kubernetes tools for AI agents over MCP: scan, observe, and propose 
 
 warble-flock (formerly Warble Army) is a self-hosted, Apache-2.0 set of tools that lets AI agents work with Kubernetes safely:
 
-- **ShrikeOps**: scans manifests and Helm charts for misconfigurations, deprecated APIs, and reliability and security findings, and produces a scored report. It composes Pluto, Polaris and kube-score.
-- **Heron Ops** (formerly SteadyHelm): a Model Context Protocol (MCP) server that exposes live cluster state (pods, logs, events, metrics) with read-only/read-write modes and RBAC.
+- **Thornward**: scans manifests and Helm charts for misconfigurations, deprecated APIs, and reliability and security findings, and produces a scored report. It composes Pluto, Polaris and kube-score.
+- **Fenward**: a Model Context Protocol (MCP) server that exposes live cluster state (pods, logs, events, metrics) with read-only/read-write modes and RBAC.
 - **The read-only MCP server (Starling Lite)**: a unified MCP facade and tool registry for scanning, cluster reads, and dry-run remediation proposals.
 - **`charts/starling-ex-ce`**: a Helm chart for one-step self-hosted installation.
 
@@ -55,10 +55,12 @@ https://github.com/warbletech/warble-army (to be updated after the planned renam
 
 ### Additional repos in scope of the application
 
-- https://github.com/warbletech/heron-ops: Heron Ops (Kubernetes MCP server)
-- https://github.com/warbletech/shrikeops: ShrikeOps scanner
-- https://github.com/warbletech/shrikeops-demo: scanner demos and golden/bad manifests
+- https://github.com/warbletech/fenward: Fenward, the Kubernetes MCP server. GitHub renamed this repository from `heron-ops` on 4 December 2026.
+- https://github.com/warbletech/thornward: Thornward, the manifest and Helm scanner. GitHub renamed this repository from `shrikeops` on 4 December 2026.
+- https://github.com/warbletech/thornward-demo: scanner demos and golden/bad manifests. GitHub renamed this repository from `shrikeops-demo` on 4 December 2026.
 - The Helm chart lives in this repository under `charts/starling-ex-ce`.
+
+In this umbrella repository the submodule directories are still `heron-ops/`, `shrikeops/` and `shrikeops-demo/`. The GitHub repositories above are the current names. See [docs/FENWARD_THORNWARD_RENAME.md](../FENWARD_THORNWARD_RENAME.md).
 
 Out of scope: the private `warble-core` repository, Warble Cloud SaaS, and commercial control planes and product code.
 
@@ -68,13 +70,13 @@ https://warbleoss.org/
 
 ### Roadmap
 
-Currently the README's [Leverage roadmap (OSS)](../../README.md#leverage-roadmap-oss) table. A dedicated `ROADMAP.md` will be added before filing.
+[ROADMAP.md](../../ROADMAP.md) on `main`. It is a stub for discussion, drawn from the README's [Leverage roadmap (OSS)](../../README.md#leverage-roadmap-oss) and from the notes below. Refine it before filing.
 
 ### Roadmap context
 
-Shipped: the umbrella repository with submodules and hooks, the Heron Ops embed API, the Starling Lite facade, and the public read-only MCP endpoint. In progress: Community Edition Helm packaging and the warbleoss.org site. Planned: a plugin protocol, and SARIF / GitHub Checks output for ShrikeOps.
+Shipped: the umbrella repository with submodules and hooks, the Fenward embed API, the Starling Lite facade, the `charts/starling-ex-ce` Helm chart, the public read-only MCP endpoint, and the 15-minute evaluator guide [QUICKSTART.md](../../QUICKSTART.md) (pull request #41, merged 7 December 2026). In progress: warbleoss.org site content. Planned: a plugin protocol, and SARIF / GitHub Checks output for Thornward.
 
-Before filing we also plan to attach a read-only demo cluster to the public MCP endpoint, publish a 15-minute evaluator quickstart, and cut signed releases. After Sandbox acceptance the focus is adopters and maintainers from more than one organization.
+Before filing we also plan to attach a read-only demo cluster to the public MCP endpoint and to publish signed release artifacts. GitHub release [v0.1.0](https://github.com/warbletech/warble-army/releases/tag/v0.1.0) (8 December 2026) is notes only: it has no attached checksums or signatures. Adopters and maintainers from more than one organization remain the goal after any Sandbox acceptance.
 
 ### Contributing guide
 
@@ -112,7 +114,7 @@ N/A. This project isn't a formal standard. It includes a tool registry (`mcp/too
 
 ### Business product or service to project separation
 
-Warblecloud, LLC (Warble Cloud) offers commercial SaaS and enterprise platform products. warble-flock is the open upstream for agent-to-cluster operations (ShrikeOps, Heron Ops, Starling Lite, the CE chart):
+Warblecloud, LLC (Warble Cloud) offers commercial SaaS and enterprise platform products. warble-flock is the open upstream for agent-to-cluster operations (Thornward, Fenward, Starling Lite, the CE chart):
 
 - Multi-tenant SaaS, billing, hosted dashboards and private control planes are **not** part of this application.
 - Development of the in-scope components happens in public Apache-2.0 repositories.
@@ -138,19 +140,19 @@ It bridges AI agents and Kubernetes with production-minded defaults (read-only M
 
 ### Cloud native 'fit'
 
-- Kubernetes is the system of record (client-go in Heron Ops; manifest and Helm scanning in ShrikeOps).
+- Kubernetes is the system of record (client-go in Fenward; manifest and Helm scanning in Thornward).
 - Cluster observation and change proposals are delivered as cloud native APIs (HTTP/stdio MCP, Helm install).
 - Designed for any conformant Kubernetes cluster, not a single vendor's control plane.
 - Safety defaults follow common operations practice: least privilege, dry-run first, namespace allowlists.
 
 ### Cloud native 'integration'
 
-- **Kubernetes**: primary API via client-go (Heron Ops)
-- **Helm**: CE chart install; ShrikeOps scans rendered charts
-- **OPA/Rego**: ShrikeOps policy bundles
+- **Kubernetes**: primary API via client-go (Fenward)
+- **Helm**: CE chart install; Thornward scans rendered charts
+- **OPA/Rego**: Thornward policy bundles
 - **agentgateway** (https://agentgateway.dev): optional MCP gateway
 - **metrics-server**: optional live metrics
-- **Pluto, Polaris, kube-score**: composed inside ShrikeOps
+- **Pluto, Polaris, kube-score**: composed inside Thornward
 - **MCP**: agent runtimes such as kagent can call these tools instead of wrapping `kubectl`
 
 ### Cloud native overlap
@@ -159,7 +161,7 @@ It bridges AI agents and Kubernetes with production-minded defaults (read-only M
 - **K8sGPT** (CNCF Sandbox, December 2023): AI-assisted Kubernetes diagnosis. Overlaps on "explain my cluster". warble-flock differs in its MCP-native tool contracts, composed scanner report, and dry-run patches rather than a standalone SRE assistant.
 - **HolmesGPT** (CNCF Sandbox; TOC vote passed, application closed 8 October 2025): an AI SRE agent that investigates Kubernetes alerts. It's the closest overlap in purpose. warble-flock is a tool layer (scan, read, propose dry-run patches) that agents like it could call, not an investigation agent.
 - **CAIPE** (CNCF Sandbox; TOC vote passed, application closed 9 November 2026): a shared platform for building and governing agents. It works at a different layer (agent platform vs cluster MCP tools).
-- **Kyverno / OPA Gatekeeper / Polaris**: admission and configuration policy. ShrikeOps composes scanners and doesn't replace admission controllers.
+- **Kyverno / OPA Gatekeeper / Polaris**: admission and configuration policy. Thornward composes scanners and doesn't replace admission controllers.
 - **kubectl / k9s / Headlamp**: human-facing tools. warble-flock targets agent and MCP interfaces.
 
 ### Similar projects
@@ -170,8 +172,8 @@ It bridges AI agents and Kubernetes with production-minded defaults (read-only M
 | K8sGPT (CNCF Sandbox) | AI cluster diagnosis; different interface and packaging |
 | HolmesGPT (CNCF Sandbox) | AI SRE investigation agent; could consume these tools |
 | CAIPE (CNCF Sandbox) | Agent platform; different layer |
-| kubernetes-mcp-server, mcp-server-kubernetes, kubectl-mcp-server | Broad Kubernetes-over-MCP tool sets. Heron Ops is a narrower, mode-gated cluster MCP, combined with scanning and dry-run remediation |
-| kube-score, Polaris, Pluto | Used *inside* ShrikeOps scoring |
+| kubernetes-mcp-server, mcp-server-kubernetes, kubectl-mcp-server | Broad Kubernetes-over-MCP tool sets. Fenward is a narrower, mode-gated cluster MCP, combined with scanning and dry-run remediation |
+| kube-score, Polaris, Pluto | Used *inside* Thornward scoring |
 | agentgateway and other MCP gateways | Optional front door; this project focuses on Kubernetes ops tools |
 
 This space is moving quickly. The landscape will be re-checked right before filing.
@@ -202,7 +204,7 @@ N/A. The in-scope repositories are Apache-2.0.
 
 ### Does the project utilize any dependencies with licenses not on the allowlist or an approved exception?
 
-Go code in the Starling Lite image, Heron Ops and the ShrikeOps scanner uses only Apache-2.0, MIT, BSD-3-Clause and ISC dependencies (a go-licenses report will be attached to the filed application). The bundled scanners Pluto and Polaris are Apache-2.0, and kube-score is MIT. The optional ShrikeOps web UI (Next.js) pulls in `sharp-libvips` (LGPL; covered by the CNCF blanket exception for Next.js, unmodified, build/install-time) and `caniuse-lite` (CC-BY-4.0, browser-compatibility data pulled in transitively by Next.js). We'd welcome CNCF guidance on caniuse-lite. Dev-only tooling includes BlueOak-1.0.0 and CC0 packages that aren't distributed. The scan will be re-run right before filing.
+Go code in the Starling Lite image, Fenward and the Thornward scanner use only Apache-2.0, MIT, BSD-3-Clause and ISC dependencies (a go-licenses report will be attached to the filed application). The bundled scanners Pluto and Polaris are Apache-2.0, and kube-score is MIT. The optional Thornward web UI (Next.js) pulls in `sharp-libvips` (LGPL; covered by the CNCF blanket exception for Next.js, unmodified, build/install-time) and `caniuse-lite` (CC-BY-4.0, browser-compatibility data pulled in transitively by Next.js). We'd welcome CNCF guidance on caniuse-lite. Dev-only tooling includes BlueOak-1.0.0 and CC0 packages that aren't distributed. The scan will be re-run right before filing.
 
 ### Project "Domain Technical Review"
 
@@ -225,10 +227,11 @@ None yet.
 ### Additional information
 
 - Project name: **warble-flock** (formerly Warble Army). The repository is still `warbletech/warble-army`, and a vendor-neutral rename is planned before filing.
-- Public read-only MCP endpoint: https://mcp.warbleoss.org. On 21 November 2026, `/health` reported `"mode":"readonly"`, `"tools":5` and `"cluster":false` (Starling Lite 0.3.0): five read-only/dry-run tools, with no demo cluster attached yet.
+- Public read-only MCP endpoint: https://mcp.warbleoss.org. On 11 December 2026, `/health` reported `"status":"ok"`, `"mode":"readonly"`, `"tools":6`, `"version":"0.3.0"` and `"cluster":false` (Starling Lite 0.3.0, revision `4e74c40`): six read-only/dry-run tools, with no demo cluster attached yet.
 - Safety defaults: [docs/safety.md](../safety.md)
 - OpenSSF Scorecard: https://scorecard.dev/viewer/?uri=github.com/warbletech/warble-army
-- Evaluator quickstart: a 15-minute path is proposed in https://github.com/warbletech/warble-army/pull/41 (not merged yet).
+- Evaluator quickstart: [QUICKSTART.md](../../QUICKSTART.md) on `main`. Pull request #41 merged on 7 December 2026.
+- GitHub release: [v0.1.0](https://github.com/warbletech/warble-army/releases/tag/v0.1.0), published 8 December 2026, with release notes and no signed assets attached.
 - Repository age: created 25 July 2026, so we'll file after 25 January 2027 rather than before the six-month minimum.
 
 ---
@@ -237,16 +240,17 @@ None yet.
 
 | Item | Status |
 |------|--------|
-| Apache-2.0 licence on in-scope repos | ✅ |
+| Apache-2.0 licence on in-scope repos | ✅ GitHub reports Apache-2.0 for warble-army, fenward, thornward and thornward-demo (11 December 2026) |
 | Repository six months old | ⏳ after 25 January 2027 |
-| Maintainers file with a Company/Organization column | ⚠️ the file exists; the header still says `Company` |
+| Maintainers file with a Company/Organization column | ✅ [MAINTAINERS.md](MAINTAINERS.md) |
 | Maintainers from more than one organization | ❌ all from one company today; recruiting outside reviewers |
-| Vendor-neutral rename and trademark review | ⏳ planned before filing |
-| Dependency licence scan | ✅ done; re-run before filing |
-| Dedicated `ROADMAP.md` | ❌ to add |
-| 15-minute quickstart on `main` | ❌ PR #41 open |
-| Read-only demo cluster on the public endpoint | ❌ `"cluster": false` |
-| GitHub releases | ❌ none on this repository yet |
+| Component repositories renamed to Fenward, Thornward and thornward-demo | ✅ GitHub renames merged 4 December 2026 |
+| Vendor-neutral project rename and trademark review | ⏳ umbrella repository is still `warble-army`; legal review before filing |
+| Dependency licence scan | ✅ [16 Nov 2026 report](DEPENDENCY_LICENSES.md), with current repository names; re-run the scan before filing |
+| Dedicated `ROADMAP.md` | ⚠️ stub on main; refine before filing |
+| 15-minute quickstart on `main` | ✅ [QUICKSTART.md](../../QUICKSTART.md) (PR #41 merged 7 December 2026) |
+| Read-only demo cluster on the public endpoint | ❌ `/health` on 11 December 2026 still reported `"cluster": false` (`"tools": 6`) |
+| GitHub releases | ⚠️ [v0.1.0](https://github.com/warbletech/warble-army/releases/tag/v0.1.0) published 8 December 2026 (notes only; no signed assets) |
 | TAG engagement / Day 0 GTR | ⏳ planned |
 | External adopters | ❌ none yet |
 

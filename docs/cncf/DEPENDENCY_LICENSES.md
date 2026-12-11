@@ -2,21 +2,21 @@
 
 This report backs the "external dependencies" and "licence exception" answers in the sandbox application.
 It was generated on **16 Nov 2026 (IST)** with [`scripts/licence-report.sh`](../../scripts/licence-report.sh)
-at warble-army `8947320`, with submodules heron-ops `7749c00` and shrikeops `b273b2a`. Regenerate it before
-filing.
+at warble-army `8947320`, with the Fenward submodule (`warbletech/fenward`, path `heron-ops`) `7749c00` and the Thornward submodule (`warbletech/thornward`, path `shrikeops`) `b273b2a`. Regenerate it before
+filing. CSV filenames below are from that scan and still use the submodule directory names.
 
 **Bottom line:** all compiled-in Go dependencies use permissive licences (Apache-2.0, MIT, BSD-3-Clause, ISC).
-The open items are the ShrikeOps web frontend's npm packages (see [Items to review](#items-to-review)) and the
+The open items are the Thornward web frontend's npm packages (see [Items to review](#items-to-review)) and the
 licence of the out-of-scope `starling` release channel.
 
 ## Scope
 
 | Component | Repo | Own licence | Included here |
 |-----------|------|-------------|---------------|
-| Starling Lite (MCP facade, includes Heron Ops + ShrikeOps scanner) | warble-army `mcp/starling-lite` | Apache-2.0 | Go modules |
-| Heron Ops | heron-ops | Apache-2.0 | Go modules |
-| ShrikeOps scanner | shrikeops `scanner/` | Apache-2.0 | Go modules |
-| ShrikeOps web frontend | shrikeops `frontend/` | Apache-2.0 | npm packages (from `package-lock.json`) |
+| Starling Lite (MCP facade, includes Fenward + Thornward scanner) | warble-army `mcp/starling-lite` | Apache-2.0 | Go modules |
+| Fenward | `warbletech/fenward` (submodule path `heron-ops`) | Apache-2.0 | Go modules |
+| Thornward scanner | `warbletech/thornward` `scanner/` (submodule path `shrikeops/scanner`) | Apache-2.0 | Go modules |
+| Thornward web frontend | `warbletech/thornward` `frontend/` (submodule path `shrikeops/frontend`) | Apache-2.0 | npm packages (from `package-lock.json`) |
 | Reflexion agent scaffold | warble-army `agents/reflexion` | Apache-2.0 | Python standard library only, no third-party packages |
 | Scanners run as external binaries | Pluto, Polaris, kube-score | see below | Upstream licence only (not linked) |
 | `starling` (CLI release channel) | starling | **none detected** | **Excluded from the sandbox scope** |
@@ -30,8 +30,8 @@ LICENSE file of their own.
 | Module | Third-party packages | Licences |
 |--------|---------------------:|----------|
 | Starling Lite | 67 | Apache-2.0 31, MIT 17, BSD-3-Clause 18, ISC 1 |
-| Heron Ops | 47 | Apache-2.0 21, MIT 6, BSD-3-Clause 19, ISC 1 |
-| ShrikeOps scanner | 16 | MIT 11, BSD-3-Clause 5 |
+| Fenward | 47 | Apache-2.0 21, MIT 6, BSD-3-Clause 19, ISC 1 |
+| Thornward scanner | 16 | MIT 11, BSD-3-Clause 5 |
 
 Full lists: [`licenses/go-starling-lite.csv`](licenses/go-starling-lite.csv),
 [`licenses/go-heron-ops.csv`](licenses/go-heron-ops.csv),
@@ -43,16 +43,16 @@ No copyleft licences. The only ISC package is `github.com/davecgh/go-spew` (via 
 
 | Tool | Used by | Licence (GitHub API, 16 Nov 2026) |
 |------|---------|-----------------------------------|
-| [Pluto](https://github.com/FairwindsOps/pluto) 5.24.4 | ShrikeOps `scan_*` | Apache-2.0 |
-| [Polaris](https://github.com/FairwindsOps/polaris) 10.2.5 | ShrikeOps `scan_*` | Apache-2.0 |
-| [kube-score](https://github.com/zegl/kube-score) 1.20.0 | ShrikeOps `scan_*` | MIT |
+| [Pluto](https://github.com/FairwindsOps/pluto) 5.24.4 | Thornward `scan_*` | Apache-2.0 |
+| [Polaris](https://github.com/FairwindsOps/polaris) 10.2.5 | Thornward `scan_*` | Apache-2.0 |
+| [kube-score](https://github.com/zegl/kube-score) 1.20.0 | Thornward `scan_*` | MIT |
 | [Helm](https://github.com/helm/helm) | `scan_helm` (`helm template`) | Apache-2.0 |
 | [agentgateway](https://github.com/agentgateway/agentgateway) | optional MCP gateway (`deploy/agentgateway`) | Apache-2.0 |
-| [OPA](https://github.com/open-policy-agent/opa) | Rego policy bundles in `shrikeops/policies` | Apache-2.0 |
+| [OPA](https://github.com/open-policy-agent/opa) | Rego policy bundles in the Thornward submodule at `shrikeops/policies` | Apache-2.0 |
 
-## npm packages: ShrikeOps frontend
+## npm packages: Thornward frontend
 
-From `shrikeops/frontend/package-lock.json` (declared licences). Full list:
+From the Thornward submodule `shrikeops/frontend/package-lock.json` (declared licences). Full list:
 [`licenses/npm-shrikeops-frontend.csv`](licenses/npm-shrikeops-frontend.csv).
 
 | Scope | Packages | Licences |
@@ -77,4 +77,4 @@ From `shrikeops/frontend/package-lock.json` (declared licences). Full list:
    separate review.
 
 Until items 1 and 2 are resolved, the application should not say "no licence exception needed" for the
-ShrikeOps frontend.
+Thornward frontend.

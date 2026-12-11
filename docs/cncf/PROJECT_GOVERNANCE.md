@@ -1,12 +1,12 @@
-# Project governance — Starling EX Community (seed)
+# Project governance — warble-flock (seed)
 
-Lightweight governance for the open flock until CNCF processes apply.
+Lightweight governance for the open flock while a CNCF Sandbox application is in preparation.
 
 ## Roles
 
 - **Contributors** — anyone with a merged PR or meaningful issue work.  
 - **Maintainers** — listed in [MAINTAINERS.md](MAINTAINERS.md); merge rights and release authority.  
-- **Steward (interim)** — WarbleCloud, LLC until foundation donation completes.
+- **Steward (interim)** — Warblecloud, LLC while the Sandbox application is in preparation.
 
 ## Decisions
 

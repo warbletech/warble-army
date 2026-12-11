@@ -1,13 +1,12 @@
 # warbleoss.org — landing content (source of truth for copy)
 
-Implement in [`warbleoss.org/index.html`](../../warbleoss.org/index.html) (workspace) / `github.com/warbletech/warbleoss.org`.  
-Portfolio order and open-source waves: monorepo [`OSS_PORTFOLIO_ALIGNMENT.md`](../../OSS_PORTFOLIO_ALIGNMENT.md).
+Implement on [github.com/warbletech/warbleoss.org](https://github.com/warbletech/warbleoss.org).
 
 ---
 
 ## Banner
 
-**Starling EX Community** — planning **CNCF** donation (Sandbox path) · **Frakma-X** — Linux Foundation wing for platform / LLMOps
+**warble-flock** — preparing a **CNCF Sandbox** application · **Frakma-X** — Linux Foundation wing for platform / LLMOps
 
 ---
 
@@ -16,33 +15,33 @@ Portfolio order and open-source waves: monorepo [`OSS_PORTFOLIO_ALIGNMENT.md`](.
 **Warble OSS**  
 Open-source Kubernetes agent ops
 
-Scan with **ShrikeOps**. Observe with **Heron Ops**. Coordinate with **Starling EX Community**.  
+Scan with **Thornward**. Observe with **Fenward**. Coordinate with **warble-flock**.  
 Birds of a feather — self-hosted, no lock-in. Adapt and extend the flock under Apache-2.0.
 
 Pills:
 
-- CNCF Sandbox — application draft  
+- CNCF Sandbox — application in preparation  
 - Frakma-X · LF wing (forming)  
 - Self-host CE · no phone-home  
 
-CTAs: [Try MCP live](https://starling-ex.frakma.io/lite/mcp) · [Get the flock](https://github.com/warbletech/warble-army) · Easy first PR
+CTAs: [Try MCP live](https://mcp.warbleoss.org) · [Get the flock](https://github.com/warbletech/warble-army) · Easy first PR
 
 ---
 
 ## The flock
 
-### ShrikeOps
-Security scanner for manifests & Helm. Impales misconfigs before production.  
-→ github.com/warbletech/shrikeops
+### Thornward
+Security scanner for manifests and Helm.  
+→ https://github.com/warbletech/thornward
 
-### Heron Ops
+### Fenward
 Kubernetes MCP server. Live pods, logs, events, metrics for any agent IDE.  
-→ (was SteadyHelm) github.com/warbletech/heron-ops
+→ https://github.com/warbletech/fenward
 
-### Starling EX Community
-Self-hosted CE: Starling Lite + Heron Ops + ShrikeOps, one chart.  
-**Planned CNCF donation** (Warble stewards until then).  
-→ warble-army charts/starling-ex-ce · GOVERNANCE.md
+### warble-flock
+Self-hosted CE: Starling Lite + Fenward + Thornward, one chart.  
+Preparing a CNCF Sandbox application (Warblecloud, LLC stewards until any acceptance).  
+→ warble-army `charts/starling-ex-ce` · GOVERNANCE.md
 
 ---
 
@@ -50,10 +49,8 @@ Self-hosted CE: Starling Lite + Heron Ops + ShrikeOps, one chart.
 
 | Track | Repos | Why |
 |-------|-------|-----|
-| Good first | shrikeops-demo, shrikeops, heron-ops | Small surface, fixtures, flags, docs |
+| Good first | thornward-demo, thornward, fenward | Small surface, fixtures, flags, docs |
 | Docs / site | warbleoss.org, community | No cluster required |
-| Local stack | warble-bootstrap (public) | k3s / Rancher one-shot |
-| LF wing | Frakma-X (planned); frakma-oss **private** | Not public OSS until chartered |
 
 ---
 
@@ -65,7 +62,7 @@ cd warble-army && make starling-lite
 ./bin/starling-lite --mode=readonly --transport=http --addr=:8822
 ```
 
-Live demo: `https://starling-ex.frakma.io/lite/mcp`
+Live demo: `https://mcp.warbleoss.org`
 
 Helm:
 
@@ -78,11 +75,11 @@ helm upgrade --install starling-ex-ce ./charts/starling-ex-ce \
 
 ## Foundations
 
-| | **Starling EX Community** | **Frakma-X** |
-|--|---------------------------|--------------|
+| | **warble-flock** | **Frakma-X** |
+|--|----------------|-----------|
 | Layer | Agent ↔ cluster ops (MCP) | Platform / LLMOps openness |
-| Path | **CNCF donation (planned)** | **Linux Foundation wing** |
-| Today | warbleoss.org + Warble Flock repos | frakma-oss forming under LF |
+| Path | **CNCF Sandbox application in preparation** | **Linux Foundation wing** |
+| Today | warbleoss.org + public Warble Flock repos | Not part of this repository |
 | Funding later | LFX after Sandbox + community | LF program / separate fund |
 
 ## Community

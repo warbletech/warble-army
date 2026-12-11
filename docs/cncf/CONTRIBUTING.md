@@ -1,6 +1,6 @@
-# Contributing to Starling EX Community
+# Contributing to warble-flock
 
-Thanks for contributing to the **Starling EX Community** flock (Warble Flock umbrella, Heron Ops, ShrikeOps, Starling Lite).
+Thanks for contributing to **warble-flock** (the Warble Flock umbrella, Fenward, Thornward, and Starling Lite).
 
 ## Code of Conduct
 
@@ -11,9 +11,11 @@ All participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 | Area | Repository |
 |------|------------|
 | Umbrella, MCP registry, Helm CE, docs | [warbletech/warble-army](https://github.com/warbletech/warble-army) |
-| Heron Ops (cluster MCP) | [warbletech/heron-ops](https://github.com/warbletech/heron-ops) |
-| ShrikeOps scanner | [warbletech/shrikeops](https://github.com/warbletech/shrikeops) |
-| Scanner demos | [warbletech/shrikeops-demo](https://github.com/warbletech/shrikeops-demo) |
+| Fenward (cluster MCP) | [warbletech/fenward](https://github.com/warbletech/fenward) |
+| Thornward scanner | [warbletech/thornward](https://github.com/warbletech/thornward) |
+| Scanner demos | [warbletech/thornward-demo](https://github.com/warbletech/thornward-demo) |
+
+In this umbrella checkout the submodule directories are still `heron-ops/`, `shrikeops/` and `shrikeops-demo/`. The GitHub repositories in the table are the current names. See [docs/FENWARD_THORNWARD_RENAME.md](../FENWARD_THORNWARD_RENAME.md).
 
 ## Development setup (Warble Flock umbrella)
 
@@ -21,7 +23,7 @@ All participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 git clone --recurse-submodules https://github.com/warbletech/warble-army.git
 cd warble-army
 ./scripts/install-hooks.sh
-make heron-ops
+make fenward
 make starling-lite
 make registry
 ```
@@ -34,6 +36,61 @@ make registry
 4. Sign off every commit (DCO, below) — `git commit -s`.  
 5. Fill in the [PR template](../../.github/PULL_REQUEST_TEMPLATE.md) (submodule-bump and safety checklists).  
 6. Forks get green CI without org secrets: `check.yml` runs on GitHub-hosted runners for forks and fork PRs (see [docs/CI.md](../CI.md)).
+
+## Good first issues
+
+Issues labeled `good first issue` are small, self-contained tasks written for first-time
+contributors. Filter this repository's issues by that label to find them. Issues also labeled
+`help wanted` are ones where maintainers especially welcome outside help.
+
+Ideas for first contributions: [docs/GOOD_FIRST_ISSUES.md](../GOOD_FIRST_ISSUES.md).
+
+**Picking one up**
+
+1. Comment on the issue to claim it. A maintainer will assign it to you. If there is no update in
+   two weeks, we may offer it to someone else.
+2. Fork the repository and create a focused branch from the default branch.
+3. Make the change, and run the checks in the issue's "How to verify locally" section.
+4. Open a pull request that links the issue (`Fixes #<number>`). Use a
+   [Conventional Commits](https://www.conventionalcommits.org/) title (`docs:`, `fix:`, `feat:`).
+5. Sign off every commit (`git commit -s`, see the DCO section below).
+
+Stuck? Ask in the issue thread. Questions are welcome, and nobody will mind.
+
+**Writing one (maintainers)**
+
+A good first issue:
+
+- takes a newcomer a few hours at most, and is a single, focused pull request;
+- names the files to open first and, where possible, a similar change to copy from;
+- says what "done" looks like as a checklist;
+- gives the exact commands to verify the change locally;
+- needs no private infrastructure, credentials or unresolved design decisions.
+
+Use the **Good first issue** form (`.github/ISSUE_TEMPLATE/good_first_issue.yml`) so every
+issue has the same shape. Remove the label if a task turns out to need more context than a
+newcomer should have to find.
+
+## Proposing an enhancement
+
+Have an idea for a new capability or an improvement to an existing one?
+
+1. Search existing issues first.
+2. Open an issue with the **Enhancement** form. Start with the problem or use case, then the
+   behavior you propose and the alternatives you considered.
+3. Keep each issue to one capability. Large ideas are easier to land as a tracking issue plus
+   small follow-up issues.
+4. Wait for maintainer feedback on the design before writing a large pull request. Small
+   changes can go straight to a pull request.
+
+Maintainers triage enhancements against this repository's README and ROADMAP.md (where one
+exists), and decide whether and when to accept them. Opening an issue does not guarantee it will
+be accepted. Once the design is agreed, we may label it `help wanted`, or `good first issue` if it
+is newcomer-sized.
+
+Security problems are never filed as issues. Follow SECURITY.md to report them privately.
+
+All contributions are licensed under Apache-2.0 (see LICENSE).
 
 ## Developer Certificate of Origin (DCO)
 
@@ -66,4 +123,4 @@ See [MAINTAINERS.md](MAINTAINERS.md).
 
 ## CNCF
 
-This flock is **planning a foundation Sandbox donation**. See [SANDBOX_APPLICATION.md](SANDBOX_APPLICATION.md). Until accepted, WarbleCloud, LLC stewards the project; do not claim “CNCF project” status.
+This project is preparing a CNCF Sandbox application. See [SANDBOX_APPLICATION.md](SANDBOX_APPLICATION.md). Until the TOC accepts it and the Contribution Agreement is signed, Warblecloud, LLC stewards the project. Do not describe it as a CNCF project, or as donated or contributed to the CNCF or the Linux Foundation.

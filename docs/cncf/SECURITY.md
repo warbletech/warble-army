@@ -1,12 +1,12 @@
-# Security policy — Starling EX Community
+# Security policy — warble-flock
 
 ## Supported versions
 
 | Component | Supported |
 |-----------|-----------|
 | Starling Lite / starling-ex-ce chart (latest main) | ✅ |
-| Heron Ops latest release / main | ✅ |
-| ShrikeOps latest release / main | ✅ |
+| Fenward latest release / main | ✅ |
+| Thornward latest release / main | ✅ |
 | Older tags | Best effort only |
 
 ## Reporting a vulnerability
@@ -30,8 +30,8 @@ We prefer coordinated disclosure. Fix timelines depend on severity. Credits for 
 
 ## Scope notes
 
-- Heron Ops **readwrite** mode can mutate clusters — treat as high impact.  
-- Public demo MCP (`starling-ex.frakma.io/lite/mcp`) is **readonly** and demo-grade; report abuse to the same alias.  
+- Fenward **readwrite** mode can mutate clusters — treat as high impact.  
+- The public demo MCP at https://mcp.warbleoss.org is **readonly** and demo-grade; report abuse to the same alias.  
 - Supply-chain / dependency issues in scanners (Pluto, Polaris, etc.) may need upstream coordination.
 
 ## Security-related configuration

@@ -35,7 +35,7 @@ before disclosing the vulnerability publicly.
 
 ## Scope
 
-In scope: code in this repository and its submodules (Starling Lite, Heron
-Ops, ShrikeOps), the Helm charts in `charts/`, and the container images built
+In scope: code in this repository and its submodules (Starling Lite, Fenward,
+Thornward), the Helm charts in `charts/`, and the container images built
 from `deploy/`. Vulnerabilities in third-party scanners (Pluto, Polaris,
 kube-score) should also be reported upstream; we help coordinate.
