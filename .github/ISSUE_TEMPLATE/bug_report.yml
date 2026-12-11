@@ -1,7 +1,7 @@
 name: Bug report
 description: Something in Warble Flock (Starling Lite, charts, agents, CI) does not work as documented.
 title: "bug: "
-labels: ["kind/bug", "triage/needed"]
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
@@ -15,7 +15,7 @@ body:
         - mcp / starling-lite
         - charts
         - agents / reflexion
-        - submodules (heron-ops, shrikeops, starling, shrikeops-demo)
+        - submodules (fenward, thornward, thornward-demo, starling)
         - CI / build
         - docs
         - other

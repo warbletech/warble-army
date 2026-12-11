@@ -5,7 +5,7 @@
 - {name: area/mcp,         color: "1d76db", description: "mcp/ — Starling Lite server and tool registry"}
 - {name: area/charts,      color: "1d76db", description: "charts/ — Helm charts (starling-ex-ce, project-sandbox)"}
 - {name: area/agents,      color: "1d76db", description: "agents/ — Reflexion and other agent loops"}
-- {name: area/submodules,  color: "1d76db", description: "Submodule gitlinks (heron-ops, shrikeops, starling, shrikeops-demo)"}
+- {name: area/submodules,  color: "1d76db", description: "Submodule gitlinks (fenward, thornward, thornward-demo, starling)"}
 - {name: area/ci,          color: "1d76db", description: "GitHub Actions, build, release tooling"}
 - {name: area/deploy,      color: "1d76db", description: "deploy/ — Railway, Agent Gateway, k8s manifests"}
 - {name: area/docs,        color: "1d76db", description: "Documentation, README, CNCF docs"}
@@ -16,7 +16,7 @@
 - {name: kind/docs,         color: "0075ca", description: "Docs-only change"}
 - {name: kind/cleanup,      color: "c5def5", description: "Refactor / tech debt"}
 - {name: kind/dependencies, color: "0366d6", description: "Dependency or submodule bump (Dependabot)"}
-- {name: kind/support,      color: "d876e3", description: "Question; prefer Discussions"}
+- {name: kind/support,      color: "d876e3", description: "Question or usage help"}
 # priority/*
 - {name: priority/critical, color: "b60205", description: "Drop everything (outage, security)"}
 - {name: priority/high,     color: "d93f0b", description: "Next up"}

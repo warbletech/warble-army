@@ -1,6 +1,6 @@
-# Adopters — Starling EX Community
+# Adopters — warble-flock
 
-Organizations and teams using components of Starling EX Community (Heron Ops, ShrikeOps, Starling Lite, or the CE chart) in production, staging, or evaluation.
+Organizations and teams using components of warble-flock (Fenward, Thornward, Starling Lite, or the CE chart) in production, staging, or evaluation.
 
 | Organization | Contact | Components | Notes |
 |--------------|---------|------------|-------|

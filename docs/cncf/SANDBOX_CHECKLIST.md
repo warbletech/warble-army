@@ -13,7 +13,7 @@ Track readiness before opening https://github.com/cncf/sandbox/issues/new?templa
 | MAINTAINERS | ✅ seed | [MAINTAINERS.md](MAINTAINERS.md) |
 | ADOPTERS | ✅ template | [ADOPTERS.md](ADOPTERS.md) |
 | GOVERNANCE (project) | ✅ seed | [PROJECT_GOVERNANCE.md](PROJECT_GOVERNANCE.md) |
-| License Apache-2.0 on primary repos | ⚠️ verify each repo has LICENSE | heron-ops, shrikeops, warble-army |
+| License Apache-2.0 on primary repos | ✅ GitHub reports Apache-2.0 (11 December 2026) | fenward, thornward, thornward-demo, warble-army |
 | Dependency license scan | ✅ summary in [SANDBOX_APPLICATION.md](SANDBOX_APPLICATION.md); re-run before filing |
 | Trademark legal review (name) | ⬜ | Counsel |
 | Contribution Agreement signatory | ⬜ | Warblecloud, LLC (see [SANDBOX_APPLICATION.md](SANDBOX_APPLICATION.md)) |
@@ -24,24 +24,28 @@ Track readiness before opening https://github.com/cncf/sandbox/issues/new?templa
 
 | Item | Status |
 |------|--------|
-| Public repos | ✅ heron-ops, shrikeops, warble-army |
-| Live demo MCP | ✅ https://mcp.warbleoss.org (read-only, 5 tools, no cluster attached yet) |
+| Public repos | ✅ fenward, thornward, thornward-demo, warble-army |
+| Live demo MCP | ✅ https://mcp.warbleoss.org (read-only, 6 tools, `"cluster": false` on 11 December 2026) |
+| 15-minute quickstart | ✅ [QUICKSTART.md](../../QUICKSTART.md) (PR #41 merged 7 December 2026) |
+| GitHub release | ⚠️ [v0.1.0](https://github.com/warbletech/warble-army/releases/tag/v0.1.0) notes published 8 December 2026; no signed assets attached |
+| Maintainers Company/Organization column | ✅ [MAINTAINERS.md](MAINTAINERS.md) |
 | Helm CE chart | ✅ charts/starling-ex-ce |
 | Speaking rules (not “CNCF project” yet) | ✅ GOVERNANCE.md |
 | Adopters with real orgs | ⬜ need ≥1–3 named if possible |
 
-## Public visibility (blocker)
+## Public visibility
 
-Repos must be **public** before filing or claiming open source. Wave order: see monorepo `OSS_PORTFOLIO_ALIGNMENT.md`.
+Verified with the GitHub API on 11 December 2026. Repos must stay **public** before filing.
 
 | Repo | Public? |
 |------|---------|
-| warbleoss.org | ⬜ private (review freeze — re-open after approval) |
-| shrikeops-demo | ⬜ private (review freeze) |
-| shrikeops | ⬜ private (review freeze) |
-| heron-ops | ⬜ private (review freeze) |
-| warble-army | ⬜ private (review freeze) |
-| community | ⬜ private (review freeze) |
+| warbletech/warble-army | ✅ public |
+| warbletech/fenward | ✅ public |
+| warbletech/thornward | ✅ public |
+| warbletech/thornward-demo | ✅ public |
+| warbletech/warbleoss.org | ✅ public |
+| warbletech/community | ✅ public |
+| warbletech/starling | ✅ public |
 
 ## After TOC acceptance (do not start early)
 

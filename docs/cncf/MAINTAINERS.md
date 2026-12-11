@@ -1,11 +1,11 @@
-# Maintainers — Starling EX Community
+# Maintainers — warble-flock
 
 Seed list for CNCF Sandbox application. Expand as multi-org maintainers join.
 
 ## Project lead (interim)
 
-| Name | GitHub ID | Company |
-|------|-----------|---------|
+| Name | GitHub ID | Company/Organization |
+|------|-----------|----------------------|
 | Avinash Patil | avinashetrx | Warblecloud, LLC |
 | Yaksha | yaksha-warble | Warblecloud, LLC |
 | Akshat Dwivedi | akshat-warble | Warblecloud, LLC |
@@ -14,9 +14,9 @@ Seed list for CNCF Sandbox application. Expand as multi-org maintainers join.
 
 | Component | Repo | Maintainers |
 |-----------|------|-------------|
-| Warble Flock umbrella / CE chart / MCP registry | warbletech/warble-army | Warble Tech |
-| Heron Ops | warbletech/heron-ops | Warble Tech |
-| ShrikeOps | warbletech/shrikeops | Warble Tech |
+| warble-flock umbrella / CE chart / MCP registry | warbletech/warble-army | Warble Tech |
+| Fenward | warbletech/fenward | Warble Tech |
+| Thornward | warbletech/thornward | Warble Tech |
 
 ## Becoming a maintainer
 
