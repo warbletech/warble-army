@@ -1,5 +1,7 @@
 # Starling EX Community (warbleoss.org)
 
+> **The public 6–12 month roadmap now lives in [ROADMAP.md](../ROADMAP.md).** This page is kept so older links still work. It is a draft technical scope note, not the AAIF / CNCF roadmap file.
+
 **Status:** Community Edition live (chart + demo); **CNCF donation planned**  
 **Home:** [warbleoss.org](https://warbleoss.org)  
 **Demo MCP (today):** [https://mcp.warbleoss.org/mcp](https://mcp.warbleoss.org/mcp)  
