@@ -1,5 +1,10 @@
 # CNCF Sandbox application (draft): warble-flock
 
+**Status:** DRAFT for review (not yet filed on `cncf/sandbox`)  
+**Target form:** [CNCF Sandbox application](https://github.com/cncf/sandbox/issues/new?template=application.yml)  
+**Issue title when filing:** `[Sandbox] Starling EX Community`  
+**Steward today:** Warblecloud, LLC (Delaware limited liability company)  
+**Related:** [GOVERNANCE.md](../GOVERNANCE.md) · [STARLING_EX_CE.md](../STARLING_EX_CE.md)
 **Status:** DRAFT. **Not filed.** Pre-Sandbox. We plan to file on the [CNCF Sandbox form](https://github.com/cncf/sandbox/issues/new?template=application.yml) in **late January 2027**, after this repository is six months old (it was created 25 July 2026).
 
 **Name:** the project was renamed from *Warble Army* to **warble-flock**. The GitHub repository is still `warbletech/warble-army`. A vendor-neutral rename is planned before filing, and every name and URL below will be updated when it lands.
@@ -64,6 +69,9 @@ Out of scope: the private `warble-core` repository, Warble Cloud SaaS, and comme
 
 ### Website URL
 
+https://warbleoss.org
+
+Live MCP demo (read-only): https://mcp.warbleoss.org/mcp (health: https://mcp.warbleoss.org/health)  
 https://warbleoss.org/
 
 ### Roadmap
@@ -216,6 +224,7 @@ contact@warblecloud.com (more maintainer contacts will be added at filing)
 
 | Name | Address | Type | Signatory name and title | Email address |
 |------|---------|------|--------------------------|---------------|
+| Warblecloud, LLC | *TODO: registered address* | Delaware limited liability company | *TODO: signatory name and title* | contact@warblecloud.com |
 | Warblecloud, LLC | to be provided at filing | Delaware limited liability company | to be provided at filing | contact@warblecloud.com |
 
 ### CNCF contacts
@@ -224,6 +233,10 @@ None yet.
 
 ### Additional information
 
+- Public MCP demo (read-only): https://mcp.warbleoss.org/mcp  
+- Flock brand map: https://github.com/warbletech/warble-army/blob/main/docs/BRAND.md  
+- Separation of **Frakma-X** (Linux Foundation wing for platform) from this CNCF agent-ops path is intentional.  
+- Commercial site: https://warblecloud.com (not in scope)
 - Project name: **warble-flock** (formerly Warble Army). The repository is still `warbletech/warble-army`, and a vendor-neutral rename is planned before filing.
 - Public read-only MCP endpoint: https://mcp.warbleoss.org. On 21 November 2026, `/health` reported `"mode":"readonly"`, `"tools":5` and `"cluster":false` (Starling Lite 0.3.0): five read-only/dry-run tools, with no demo cluster attached yet.
 - Safety defaults: [docs/safety.md](../safety.md)
