@@ -7,7 +7,7 @@
 # ShrikeOps scanners — without these, scan_* results are reported as incomplete.
 # Static Go binaries, so they run on distroless/static. Versions match the
 # ShrikeOps README "Requirements" (parsers are tested against them).
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS scanners
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS scanners
 ARG TARGETARCH=amd64
 ARG PLUTO_VERSION=5.24.4
 ARG POLARIS_VERSION=10.2.5
@@ -19,7 +19,7 @@ RUN apk add --no-cache curl tar \
  && curl -fsSL "https://github.com/zegl/kube-score/releases/download/v${KUBE_SCORE_VERSION}/kube-score_${KUBE_SCORE_VERSION}_linux_${TARGETARCH}.tar.gz" | tar -xz -C /out kube-score \
  && /out/pluto version && /out/polaris version && /out/kube-score version
 
-FROM golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS build
+FROM golang:1.27-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build
 WORKDIR /src
 
 COPY mcp/starling-lite ./mcp/starling-lite
